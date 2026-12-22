@@ -1,45 +1,102 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHAFTS IT MATATU</title>
-<style>
-body{font-family:Arial;background:#0a192f;color:#fff;text-align:center;margin:0;padding:15px}
-h1{color:#00ff88}.card{display:inline-block;background:#fff;color:#000;width:52px;height:74px;border-radius:8px;margin:4px;font-weight:bold;font-size:20px;line-height:74px;cursor:pointer}
-.red{color:red}.pile{background:#00ff88;color:#000}
-button{background:#00ff88;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;margin:8px}
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAFTS IT MATATU PRO</title><style>
+*{box-sizing:border-box}body{font-family:Arial;background:#04150a;color:#fff;text-align:center;margin:0;overflow-x:hidden}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10}
+#loader{background:radial-gradient(circle at 50% 30%,#123d7a,#000)}
+.logo{font-size:48px;font-weight:900;color:#00ff88;text-shadow:0 0 25px #00ff88;line-height:1}
+.logo2{font-size:34px;font-weight:900;color:#ffe600;letter-spacing:8px}
+.cardsFly{font-size:55px;animation:b 0.8s infinite alternate}@keyframes b{to{transform:translateY(-18px) rotate(8deg)}}
+.bar{width:80%;height:16px;background:#222;border-radius:20px;overflow:hidden;margin:22px;border:2px solid #00ff88}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#00ff88,#ffe600,#ff0055);animation:f 3s forwards}@keyframes f{to{width:100%}}
+#menu{background:radial-gradient(circle,#147a3d,#021207);display:none}
+.btn{background:linear-gradient(#ffe600,#ff9d00);border:0;padding:16px 34px;border-radius:40px;font-weight:900;font-size:19px;margin:8px;box-shadow:0 6px 0 #9a5b00;width:260px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9a5b00}
+#game{display:none;background:radial-gradient(circle,#1a9a4a,#063d1e);min-height:100vh;padding:10px}
+.topbar{display:flex;justify-content:space-between;background:#000a;padding:9px 13px;border-radius:20px;font-weight:bold}
+.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(#00ff88,#00994d);font-size:40px;line-height:70px;margin:8px auto 2px;border:4px solid #ffe600;box-shadow:0 0 20px #ffe600}
+#talk{background:#fff;color:#000;padding:8px 14px;border-radius:18px;display:inline-block;font-weight:bold;max-width:90%}
+.card{display:inline-flex;flex-direction:column;justify-content:space-between;background:#fff;color:#111;width:56px;height:82px;border-radius:10px;margin:3px;font-weight:900;font-size:20px;padding:5px;box-shadow:0 5px 10px #0009;animation:deal .35s}
+@keyframes deal{from{transform:translateY(-40px) scale(.5);opacity:0}}
+.red{color:#e00000}.back{background:repeating-linear-gradient(45deg,#c40000,#c40000 7px,#600 7px,#600 14px);color:#ffe600;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff}
+.play{outline:4px solid #ffe600;transform:translateY(-12px);cursor:pointer}
+#msg{background:#000b;padding:10px;border-radius:14px;margin:8px;font-weight:bold}
+.small{padding:12px 18px;width:auto;font-size:15px}
+#winScreen{background:#000d;display:none}
 </style></head><body>
-<h1>SHAFTS IT MATATU</h1>
-<p id="msg">Your turn</p>
-<p>Computer cards: <b id="cpu"></b></p>
-<div id="top"></div>
-<button onclick="draw()">PICK CARD</button>
-<button onclick="start()">RESTART</button>
-<h3>Your Cards</h3><div id="hand"></div>
+
+<div id="loader" class="screen">
+<div class="cardsFly">🂡 🃏 🂱</div>
+<div class="logo">SHAFTS IT</div><div class="logo2">MATATU</div>
+<p>🇺🇬 UGANDA PRO • vs SHAFIC 😎</p>
+<div class="bar"><div class="fill"></div></div>
+<p id="lt">Shuffling cards...</p>
+</div>
+
+<div id="menu" class="screen">
+<div style="font-size:65px">😎🃏</div>
+<div class="logo">SHAFTS IT</div><div class="logo2">MATATU PRO</div>
+<p>Can you beat <b style="color:#ffe600">SHAFIC</b>, the Matatu King?</p>
+<p>🪙 <b id="coinsM">500</b> Coins &nbsp; ⭐ Level <b id="lvlM">1</b></p>
+<button class="btn" onclick="enter()">▶ PLAY vs SHAFIC</button>
+<button class="btn" onclick="alert('A=Cut ✂️\n2=Pick 2, 3=Pick 3, Joker=Pick 5\n7=Play again, 8=Skip\nJ=Ask shape\n1 card left = press MATATU!')">📖 HOW TO PLAY</button>
+<p style="opacity:.7">Made by SHAFTS IT 🇺🇬</p>
+</div>
+
+<div id="game">
+<div class="topbar"><span>🪙 <span id="coins">500</span></span><span>⭐ Lv <span id="lvl">1</span></span><span>🏆 <span id="sw">0</span>-<span id="sc">0</span></span></div>
+<div class="avatar">😎</div><b>SHAFIC</b> <span id="cpuN"></span><br>
+<div id="talk">Come, let us play!</div>
+<div id="cpu"></div><div id="msg"></div><div id="top"></div>
+<button class="btn small" onclick="pick()">🂠 PICK</button>
+<button class="btn small" onclick="sayMatatu()">📢 MATATU!</button>
+<button class="btn small" onclick="start()">↻ RESTART</button>
+<h3>👇 Your Cards</h3><div id="hand"></div>
+</div>
+
+<div id="winScreen" class="screen">
+<h1 id="winTxt" style="font-size:42px;color:#ffe600"></h1>
+<p id="winSub"></p>
+<button class="btn" onclick="winScreen.style.display='none';start()">▶ PLAY AGAIN</button>
+<button class="btn" onclick="location.reload()">🏠 MAIN MENU</button>
+</div>
+
 <script>
-let suits=['♠','♥','♦','♣'],vals=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-let deck=[],hand=[],cpu=[],topCard,suit;
-function make(){deck=[];for(let s of suits)for(let v of vals)deck.push({s,v});deck.sort(()=>Math.random()-.5)}
-function start(){make();hand=deck.splice(0,7);cpu=deck.splice(0,7);topCard=deck.pop();suit=topCard.s;drawUI('Your turn. Play same number or same shape.')}
-function can(c){return c.v==topCard.v||c.s==suit||c.v=='J'}
-function drawUI(m){msg.innerText=m;document.getElementById('cpu').innerText=cpu.length;
-top.innerHTML=`<div class="card pile ${topCard.s=='♥'||topCard.s=='♦'?'red':''}">${topCard.v}${topCard.s}</div><p>Shape now: ${suit}</p>`;
-handEl=document.getElementById('hand');handEl.innerHTML='';
-hand.forEach((c,i)=>{let d=document.createElement('div');d.className='card '+((c.s=='♥'||c.s=='♦')?'red':'');d.innerText=c.v+c.s;d.onclick=()=>play(i);handEl.appendChild(d)})}
-function play(i){let c=hand[i];if(!can(c)){alert('You cannot play that card');return}
-hand.splice(i,1);topCard=c;suit=c.s;
-if(hand.length==0)return drawUI('🏆 YOU WIN! SHAFTS IT CHAMPION!');
-if(hand.length==1)alert('MATATU!');
-if(c.v=='J'){suit=prompt('Choose shape: ♠ ♥ ♦ ♣','♠')||'♠'}
-if(c.v=='2'||c.v=='3'){let n=+c.v;for(let x=0;x<n;x++)if(deck.length)cpu.push(deck.pop());drawUI('Computer picked '+n+'! Your turn again');return}
-if(c.v=='7'||c.v=='8'){drawUI('Play again!');return}
-drawUI('Computer thinking...');setTimeout(cpuTurn,800)}
-function draw(){if(deck.length)hand.push(deck.pop());drawUI('You picked. Computer turn');setTimeout(cpuTurn,800)}
-function cpuTurn(){let i=cpu.findIndex(can);
-if(i==-1){if(deck.length)cpu.push(deck.pop());drawUI('Computer picked a card. Your turn');return}
-let c=cpu.splice(i,1)[0];topCard=c;suit=c.s;
-if(cpu.length==0)return drawUI('😢 Computer wins. Tap RESTART');
-if(c.v=='J')suit=suits[Math.floor(Math.random()*4)];
-if(c.v=='2'||c.v=='3'){let n=+c.v;for(let x=0;x<n;x++)if(deck.length)hand.push(deck.pop());drawUI('Computer played '+c.v+c.s+'. You pick '+n);return}
-if(c.v=='7'||c.v=='8'){drawUI('Computer plays again');setTimeout(cpuTurn,800);return}
-drawUI('Computer played '+c.v+c.s+'. Your turn')}
-start();
+let S=['♠','♥','♦','♣'],V=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let deck,hand,cpu,top,suit,penalty=0,said=false,turn=true,win=0,lose=0;
+let coins=+localStorage.coins||500,lvl=+localStorage.lvl||1;
+const $=id=>document.getElementById(id);
+let talks=['Shafic thinking... 😎','Hmm, nice card!','You cannot beat me!','Pick pick pick! 😂','Matatu King is here!'];
+setTimeout(()=>lt.innerText='Calling Shafic...',1000);
+setTimeout(()=>lt.innerText='Ready!',2100);
+setTimeout(()=>{loader.style.display='none';menu.style.display='flex';coinsM.innerText=coins;lvlM.innerText=lvl},3100);
+function save(){localStorage.coins=coins;localStorage.lvl=lvl}
+function enter(){menu.style.display='none';game.style.display='block';start()}
+function start(){deck=[];for(let s of S)for(let v of V)deck.push({s,v});deck.push({s:'★',v:'JOKER'},{s:'★',v:'JOKER'});
+deck.sort(()=>Math.random()-.5);hand=deck.splice(0,7);cpu=deck.splice(0,7);
+do{top=deck.pop()}while(['2','3','7','8','J','JOKER'].includes(top.v));
+suit=top.s;penalty=0;said=false;turn=true;talk.innerText='Come, let us play! I am Shafic 😎';ui('Your turn! Tap a glowing card.')}
+function can(c){return penalty?(c.v=='A'||c.v==top.v||c.v=='JOKER'):(c.v=='JOKER'||c.v=='J'||c.v==top.v||c.s==suit)}
+function ch(c,cls=''){return `<div class="card ${c.s=='♥'||c.s=='♦'?'red':''} ${cls}"><span>${c.v=='JOKER'?'🃏':c.v+c.s}</span><span style="font-size:26px">${c.v=='JOKER'?'★':c.s}</span><span>${c.v=='JOKER'?'JOKER':c.v+c.s}</span></div>`}
+function ui(m){msg.innerText=m;sw.innerText=win;sc.innerText=lose;$('coins').innerText=coins;$('lvl').innerText=lvl;cpuN.innerText='• '+cpu.length+' cards';
+$('cpu').innerHTML=cpu.map(()=>'<div class="card back">SHAFIC<br>♠</div>').join('');
+$('top').innerHTML=ch(top)+`<div>Shape <b style="font-size:22px">${suit}</b> ${penalty?'⚠️ PICK '+penalty+' or DEFEND!':''}</div>`;
+$('hand').innerHTML='';hand.forEach((c,i)=>{let d=document.createElement('span');d.innerHTML=ch(c,turn&&can(c)?'play':'');d.onclick=()=>play(i);$('hand').appendChild(d)})}
+function sayMatatu(){if(hand.length==1){said=true;talk.innerText='Eh! You said MATATU 😳';ui('📢 MATATU! Finish him!')}else alert('Not yet! You have '+hand.length+' cards')}
+function draw(p,n){for(let i=0;i<n;i++)if(deck.length)p.push(deck.pop())}
+function play(i){if(!turn)return;let c=hand[i];if(!can(c))return alert(penalty?'Defend with A, same number, or Joker!':'That card cannot play');hand.splice(i,1);apply(c,true)}
+function end(me){turn=false;if(me){win++;coins+=100;if(win%3==0)lvl++;winTxt.innerText='🏆 YOU BEAT SHAFIC!';winSub.innerText='🎉🎉 +100 Coins! You are the new Matatu King!'}else{lose++;coins=Math.max(0,coins-50);winTxt.innerText='😎 SHAFIC WINS!';winSub.innerText='He says: Come back stronger bro! -50 coins'}save();ui('Game over');setTimeout(()=>winScreen.style.display='flex',700)}
+function apply(c,me){top=c;if(c.s!='★')suit=c.s;let who=me?hand:cpu;
+if(!who.length){if(me&&!said){draw(hand,2);ui('Forgot MATATU! Pick 2 penalty');turn=false;setTimeout(cpuTurn,900);return}return end(me)}
+if(c.v=='A'&&penalty){penalty=0;talk.innerText='You cut me! ✂️';ui('✂️ CUT! No picking');return next(me)}
+if(c.v=='2')penalty+=2;if(c.v=='3')penalty+=3;if(c.v=='JOKER'){penalty+=5;talk.innerText='JOKER! Pick 5! 😂'}
+if(c.v=='J')suit=me?(prompt('Ask shape ♠ ♥ ♦ ♣','♥')||'♥'):S[Math.random()*4|0];
+if((c.v=='7'||c.v=='8')&&!penalty){ui((me?'You':'Shafic')+' play again!');if(!me)setTimeout(cpuTurn,850);return}
+next(me)}
+function next(me){turn=!me;if(me){talk.innerText=talks[Math.random()*talks.length|0];ui('Shafic turn...')}else ui('Your turn');if(me)setTimeout(cpuTurn,900)}
+function pick(){if(!turn)return;let n=penalty||1;draw(hand,n);penalty=0;said=false;turn=false;talk.innerText='Pick! 😂';ui('You picked '+n);setTimeout(cpuTurn,850)}
+function cpuTurn(){if(turn)return;let o=cpu.map((c,i)=>[c,i]).filter(x=>can(x[0]));
+if(!o.length){let n=penalty||1;draw(cpu,n);penalty=0;turn=true;talk.innerText='Eh, I pick '+n+' 😒';ui('Shafic picked '+n+'. Your turn!');return}
+o.sort((a,b)=>(b[0].v=='JOKER')-(a[0].v=='JOKER'));let c=cpu.splice(o[0][1],1)[0];
+if(cpu.length==1)talk.innerText='📢 MATATU! I am finishing!';
+apply(c,false)}
 </script></body></html>
