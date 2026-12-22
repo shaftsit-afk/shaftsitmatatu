@@ -1,161 +1,156 @@
-<!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>SHAFTS IT MATATU PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{font-family:Poppins,Arial;background:#04150a;color:#fff;text-align:center;margin:0}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10;overflow:auto}
-#loader{background:radial-gradient(circle at 50% 25%,#164a9e,#000)}
-.logo{font-family:Bungee;font-size:44px;color:#00ff88;text-shadow:0 0 25px #00ff88,3px 3px #000;line-height:1.15}
-.logo2{font-family:Bungee;font-size:34px;color:#ffe600;letter-spacing:6px;text-shadow:3px 3px #000}
-.fly{font-size:56px;animation:b .7s infinite alternate}@keyframes b{to{transform:translateY(-16px) rotate(7deg)}}
-.bar{width:82%;max-width:380px;height:16px;background:#222;border-radius:20px;overflow:hidden;margin:22px;border:2px solid #00ff88}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#00ff88,#ffe600,#ff0055);animation:f 2.6s forwards}@keyframes f{to{width:100%}}
-#menu{background:radial-gradient(circle,#18a34a,#021207);display:none}
-.btn{font-family:Bungee;background:linear-gradient(#ffe600,#ff9d00);color:#000;border:0;padding:15px 22px;border-radius:40px;font-size:16px;margin:7px;box-shadow:0 6px 0 #9a5b00;width:280px;max-width:90%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,Arial;background:#020b05;color:#fff;text-align:center;margin:0;overflow-x:hidden}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;z-index:20}
+#loader{background:radial-gradient(circle at 50% 20%,#1e63e9,#000 75%)}
+.logo{font-family:Bungee;font-size:42px;color:#00ff88;text-shadow:0 0 28px #00ff88,3px 3px #000;line-height:1.15}
+.logo2{font-family:Bungee;font-size:34px;color:#ffe600;letter-spacing:7px;text-shadow:3px 3px #000}
+.fly{font-size:54px;animation:b .65s infinite alternate}@keyframes b{to{transform:translateY(-16px) rotate(8deg)}}
+.bar{width:84%;max-width:380px;height:18px;background:#1c1c1c;border-radius:20px;overflow:hidden;margin:16px;border:2px solid #00ff88}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#00ff88,#ffe600,#ff0055);transition:width .15s}
+#pct{font-family:Bungee;font-size:26px;color:#ffe600}
+#menu{background:radial-gradient(circle,#1db954,#021207 78%);display:none}
+.btn{font-family:Bungee;background:linear-gradient(#ffe600,#ff9d00);color:#000;border:0;padding:14px 20px;border-radius:40px;font-size:15px;margin:6px;box-shadow:0 6px 0 #9a5b00;width:285px;max-width:92%;cursor:pointer}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9a5b00}
-input,select{padding:13px;border-radius:25px;border:0;font-size:16px;font-weight:700;text-align:center;width:280px;max-width:90%;margin:6px}
-#game{display:none;background:radial-gradient(circle,#1a9a4a,#063d1e);min-height:100vh;padding:10px}
-.topbar{display:flex;justify-content:space-between;background:#000a;padding:9px 13px;border-radius:20px;font-weight:900;font-size:14px}
-.avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(#00ff88,#00994d);font-size:44px;line-height:74px;margin:8px auto 2px;border:4px solid #ffe600;box-shadow:0 0 22px #ffe600}
-#talk{background:#fff;color:#000;padding:8px 14px;border-radius:18px;display:inline-block;font-weight:700;margin:5px}
-.card{display:inline-flex;flex-direction:column;justify-content:space-between;background:#fff;color:#111;width:56px;height:82px;border-radius:10px;margin:3px;font-weight:900;font-size:19px;padding:5px;box-shadow:0 5px 10px #0009;animation:deal .3s;vertical-align:top}
-@keyframes deal{from{transform:translateY(-35px) scale(.6);opacity:0}}
+input,select{padding:13px;border-radius:25px;border:0;font-size:16px;font-weight:700;text-align:center;width:285px;max-width:92%;margin:6px}
+#game{display:none;min-height:100vh;padding:8px 4px 18px;background:radial-gradient(ellipse at center,#24c05e,#0d6b32 58%,#043d1c)}
+.topbar{display:flex;justify-content:space-between;background:#000b;padding:8px 13px;border-radius:20px;font-weight:900;font-size:13px;margin:2px 6px}
+.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(#00ff88,#00994d);font-size:40px;line-height:66px;margin:6px auto 1px;border:4px solid #ffe600;box-shadow:0 0 24px #ffe600;transition:.3s}
+#talk{background:#fff;color:#000;padding:6px 13px;border-radius:18px;display:inline-block;font-weight:700;font-size:14px;margin:4px;max-width:92%}
+.row{display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;padding:16px 6px 4px;min-height:94px;overflow-x:auto;scrollbar-width:none}
+.card{flex:0 0 auto;width:52px;height:76px;background:linear-gradient(160deg,#fff,#e8e8e8);color:#111;border-radius:9px;margin-left:-13px;font-weight:900;padding:4px 5px;box-shadow:0 6px 12px #000a;position:relative;display:flex;flex-direction:column;justify-content:space-between;line-height:1;animation:deal .35s;transition:transform .18s}
+.card:first-child{margin-left:0}
+@keyframes deal{from{transform:translateY(-42px) rotate(-8deg) scale(.6);opacity:0}}
+.card .tl{font-size:16px;text-align:left}.card .mid{font-size:27px}.card .br{font-size:16px;text-align:right;transform:rotate(180deg)}
 .red{color:#e00000}
-.back{background:repeating-linear-gradient(45deg,#c40000,#c40000 7px,#600 7px,#600 14px);color:#ffe600;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff}
-.play{outline:4px solid #ffe600;transform:translateY(-12px);cursor:pointer}
-#msg{background:#000b;padding:10px;border-radius:14px;margin:8px;font-weight:700}
-.small{width:auto;font-size:14px;padding:12px 16px}
-#winScreen{background:rgba(0,0,0,.92);display:none}
+.back{background:repeating-linear-gradient(45deg,#c40000,#c40000 7px,#600 7px,#600 14px);color:#ffe600;align-items:center;justify-content:center;font-size:10px;border:2px solid #fff}
+.play{outline:3px solid #ffe600;transform:translateY(-15px);z-index:3;cursor:pointer;box-shadow:0 0 18px #ffe600}
+.hintCard{animation:shake .45s 3}@keyframes shake{25%{transform:translateY(-20px) rotate(-4deg)}75%{transform:translateY(-20px) rotate(4deg)}}
+.table{display:flex;justify-content:center;align-items:center;gap:18px;margin:2px}
+.table .card{margin:0;width:64px;height:92px;animation:throw .38s}
+@keyframes throw{from{transform:translateY(55px) rotate(14deg) scale(.7);opacity:.3}}
+.deckCard{width:64px;height:92px;border-radius:9px;background:repeating-linear-gradient(45deg,#1246a0,#1246a0 7px,#081f4d 7px,#081f4d 14px);border:2px solid #fff;color:#ffe600;font-family:Bungee;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px #000a;cursor:pointer}
+#msg{background:#000b;padding:8px;border-radius:14px;margin:6px 10px;font-weight:700;font-size:14px}
+.small{width:auto;font-size:13px;padding:11px 14px}
+#winScreen{background:rgba(0,0,0,.94);display:none}
+h3{margin:7px 0 0;font-family:Bungee;font-size:15px}
+.themeDot{display:inline-block;width:34px;height:34px;border-radius:50%;border:3px solid #fff;margin:4px;cursor:pointer}
 </style></head><body>
 
 <div id="loader" class="screen">
-  <div class="fly">🂡 🃏 🂱</div>
-  <div class="logo">SHAFTS IT</div><div class="logo2">MATATU</div>
-  <p><b>🇺🇬 UGANDA PRO • vs SHAFIC 😎</b></p>
-  <div class="bar"><div class="fill"></div></div>
-  <p id="lt">Shuffling cards...</p>
+<div class="fly">🂡 🃏 🂱</div>
+<div class="logo">SHAFTS IT</div><div class="logo2">MATATU</div>
+<p><b>🇺🇬 UGANDA PRO • vs SHAFIC 😎</b></p>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div id="pct">0%</div><p id="lt">Shuffling cards...</p>
+<p style="opacity:.65;font-size:13px">Engine v3.0 • SHAFTS IT Studios</p>
 </div>
 
 <div id="menu" class="screen">
-  <div style="font-size:62px">😎🃏</div>
-  <div class="logo">SHAFTS IT</div><div class="logo2">MATATU PRO</div>
-  <p>Can you beat <b style="color:#ffe600">SHAFIC</b>, the Matatu King?</p>
-  <input id="playerName" placeholder="Enter your name" maxlength="14">
-  <select id="levelSel"><option value="easy">🟢 EASY - Shafic normal</option><option value="hard">🔴 HARD - Shafic pro pro</option></select>
-  <p>🪙 <b id="coinsM">500</b> Coins &nbsp; ⭐ Level <b id="lvlM">1</b></p>
-  <button class="btn" onclick="enterGame()">▶ PLAY vs SHAFIC</button>
-  <button class="btn" onclick="alert('A = Cut ✂️\n2 = Pick 2\n3 = Pick 3\nJoker = Pick 5\n7 = Play again\n8 = Skip\nJ = Ask shape\n1 card left = Press MATATU!')">📖 HOW TO PLAY</button>
-  <p style="opacity:.75">Made by SHAFTS IT 🇺🇬</p>
+<div style="font-size:60px">😎🃏</div>
+<div class="logo">SHAFTS IT</div><div class="logo2">MATATU PRO</div>
+<p>Beat <b style="color:#ffe600">SHAFIC</b>, the Matatu King 👑</p>
+<input id="playerName" placeholder="Enter your name" maxlength="14">
+<select id="levelSel"><option value="easy">🟢 EASY</option><option value="hard">🔴 HARD - Shafic pro pro</option></select>
+<p>🪙 <b id="coinsM"></b> &nbsp; ⭐ Lv <b id="lvlM"></b> &nbsp; 🔥 Streak <b id="streakM"></b></p>
+<div>Table theme:<br>
+<span class="themeDot" style="background:#18a34a" onclick="setTheme('green')"></span>
+<span class="themeDot" style="background:#1246a0" onclick="setTheme('blue')"></span>
+<span class="themeDot" style="background:#7b1fa2" onclick="setTheme('purple')"></span>
+<span class="themeDot" style="background:#111" onclick="setTheme('black')"></span></div>
+<button class="btn" onclick="enterGame()">▶ PLAY vs SHAFIC</button>
+<button class="btn" onclick="alert('A=Cut ✂️\n2=Pick2  3=Pick3  Joker=Pick5\n7=Again  8=Skip  J=Ask shape\n1 card left = MATATU!')">📖 HOW TO PLAY</button>
+<p style="opacity:.75">Coded by SHAFTS IT 🇺🇬</p>
 </div>
 
 <div id="game">
-  <div class="topbar"><span>🪙 <span id="coins">500</span></span><span>⭐ Lv <span id="lvl">1</span></span><span>🏆 <span id="sw">0</span>-<span id="sc">0</span></span></div>
-  <div class="avatar">😎</div>
-  <b style="font-family:Bungee">SHAFIC</b> <span id="cpuN"></span><br>
-  <div id="talk">Come, let us play!</div>
-  <div id="cpuCards"></div>
-  <div id="msg"></div>
-  <div id="tableCard"></div>
-  <button class="btn small" onclick="pickCard()">🂠 PICK</button>
-  <button class="btn small" onclick="sayMatatu()">📢 MATATU!</button>
-  <button class="btn small" onclick="startGame()">↻ RESTART</button>
-  <h3 id="yourTitle">👇 Your Cards</h3>
-  <div id="handCards"></div>
+<div class="topbar"><span>🪙 <span id="coins"></span></span><span>⏱️ <span id="timer">0:00</span></span><span>⭐ Lv <span id="lvl"></span></span><span>🏆 <span id="sw">0</span>-<span id="sc">0</span></span></div>
+<div class="avatar" id="face">😎</div>
+<b style="font-family:Bungee">SHAFIC</b> <span id="cpuN"></span><br>
+<div id="talk"></div>
+<div class="row" id="cpuCards"></div>
+<div id="msg"></div>
+<div class="table"><div class="deckCard" onclick="pickCard()">SHAFTS<br>IT 🂠</div><div id="tableCard"></div></div>
+<div id="shapeTxt" style="font-weight:900;margin:4px"></div>
+<button class="btn small" onclick="pickCard()">🂠 PICK</button>
+<button class="btn small" onclick="sayMatatu()">📢 MATATU!</button>
+<button class="btn small" onclick="hint()">💡 HINT</button>
+<button class="btn small" onclick="sortHand()">↕ SORT</button>
+<button class="btn small" onclick="startGame()">↻ NEW</button>
+<h3 id="yourTitle">👇 Your Cards</h3>
+<div class="row" id="handCards"></div>
 </div>
 
 <div id="winScreen" class="screen">
-  <div style="font-size:70px" id="winEmoji">🏆</div>
-  <h1 id="winTxt" style="font-family:Bungee;color:#ffe600"></h1>
-  <p id="winSub"></p>
-  <button class="btn" onclick="hideWin()">▶ PLAY AGAIN</button>
-  <button class="btn" onclick="location.reload()">🏠 MAIN MENU</button>
+<div style="font-size:70px" id="winEmoji">🏆</div>
+<h1 id="winTxt" style="font-family:Bungee;color:#ffe600"></h1><p id="winSub"></p>
+<button class="btn" onclick="el('winScreen').style.display='none';startGame()">▶ PLAY AGAIN</button>
+<button class="btn" onclick="location.reload()">🏠 MENU</button>
 </div>
 
 <script>
-var S=['♠','♥','♦','♣'], V=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-var deck=[],hand=[],cpu=[],topCard=null,suit='',penalty=0,said=false,myTurn=true,win=0,lose=0,hard=false,myName='Player';
-var coins=+(localStorage.getItem('coins')||500), lvl=+(localStorage.getItem('lvl')||1);
+var S=['♠','♥','♦','♣'],V=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+var deck=[],hand=[],cpu=[],topCard=null,suit='',penalty=0,said=false,myTurn=true,win=0,lose=0,hard=false,myName='Player',seconds=0,clock=null,theme='green';
+var coins=+(localStorage.getItem('coins')||500),lvl=+(localStorage.getItem('lvl')||1),streak=+(localStorage.getItem('streak')||0);
 function el(id){return document.getElementById(id)}
-function beep(f){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=f||600;o.connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch(e){}}
+function beep(f){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch(e){}}
+function buzz(n){if(navigator.vibrate)navigator.vibrate(n||60)}
+function setTheme(t){theme=t;beep(900);alert('Theme selected: '+t.toUpperCase()+' 🎨')}
+function applyTheme(){var g={green:'radial-gradient(ellipse at center,#24c05e,#0d6b32 58%,#043d1c)',blue:'radial-gradient(ellipse at center,#2b7fff,#123a7a 58%,#04142e)',purple:'radial-gradient(ellipse at center,#b04df0,#5e1a8a 58%,#21053d)',black:'radial-gradient(ellipse at center,#444,#161616 58%,#000)'};el('game').style.background=g[theme]}
 
-setTimeout(function(){el('lt').innerText='Calling Shafic... 😎'},900);
-setTimeout(function(){el('lt').innerText='Ready!'},1900);
-setTimeout(function(){el('loader').style.display='none';el('menu').style.display='flex';el('coinsM').innerText=coins;el('lvlM').innerText=lvl},2800);
+/* PRO LOADER */
+var p=0,msgs=['Shuffling cards...','Calling Shafic... 😎','Building pro table...','Loading AI brain... 🧠','Ready!'];
+var timer=setInterval(function(){p+=2;if(p>100)p=100;el('fill').style.width=p+'%';el('pct').innerText=p+'%';el('lt').innerText=msgs[Math.min(4,Math.floor(p/25))];
+if(p>=100){clearInterval(timer);setTimeout(function(){el('loader').style.display='none';el('menu').style.display='flex';el('coinsM').innerText=coins;el('lvlM').innerText=lvl;el('streakM').innerText=streak},450)}},95);
 
-function enterGame(){
-  myName=el('playerName').value.trim()||'Player';
-  hard=el('levelSel').value=='hard';
-  el('menu').style.display='none';el('game').style.display='block';
-  el('yourTitle').innerText='👇 '+myName+' Cards';
-  beep(800);startGame();
-}
-function hideWin(){el('winScreen').style.display='none';startGame()}
-
-function startGame(){
-  deck=[];S.forEach(function(s){V.forEach(function(v){deck.push({s:s,v:v})})});
-  deck.push({s:'★',v:'JOKER'},{s:'★',v:'JOKER'});
-  deck.sort(function(){return Math.random()-.5});
-  hand=deck.splice(0,7);cpu=deck.splice(0,7);
-  do{topCard=deck.pop()}while(['2','3','7','8','J','JOKER'].indexOf(topCard.v)>=0);
-  suit=topCard.s;penalty=0;said=false;myTurn=true;
-  el('talk').innerText='Eh '+myName+'! Come, I am Shafic 😎';
-  ui('Your turn '+myName+'! Tap a glowing card.');
-}
+function enterGame(){myName=el('playerName').value.trim()||'Player';hard=el('levelSel').value=='hard';
+el('menu').style.display='none';el('game').style.display='block';applyTheme();el('yourTitle').innerText='👇 '+myName+' Cards';beep(800);startGame()}
+function startGame(){deck=[];S.forEach(function(s){V.forEach(function(v){deck.push({s:s,v:v})})});
+deck.push({s:'★',v:'JOKER'},{s:'★',v:'JOKER'});deck.sort(function(){return Math.random()-.5});
+hand=deck.splice(0,7);cpu=deck.splice(0,7);
+do{topCard=deck.pop()}while(['2','3','7','8','J','JOKER'].indexOf(topCard.v)>=0);
+suit=topCard.s;penalty=0;said=false;myTurn=true;seconds=0;clearInterval(clock);
+clock=setInterval(function(){seconds++;el('timer').innerText=Math.floor(seconds/60)+':'+('0'+seconds%60).slice(-2)},1000);
+el('face').innerText='😎';el('talk').innerText='Eh '+myName+'! I am Shafic, Matatu King 👑';
+ui('Your turn '+myName+'! Tap a glowing card.')}
 function canPlay(c){return penalty?(c.v=='A'||c.v==topCard.v||c.v=='JOKER'):(c.v=='JOKER'||c.v=='J'||c.v==topCard.v||c.s==suit)}
-function cardHtml(c,cls){return '<div class="card '+((c.s=='♥'||c.s=='♦')?'red':'')+' '+(cls||'')+'"><span>'+(c.v=='JOKER'?'🃏':c.v+c.s)+'</span><span style="font-size:26px">'+(c.v=='JOKER'?'★':c.s)+'</span><span>'+(c.v=='JOKER'?'JOKER':c.v+c.s)+'</span></div>'}
-function ui(m){
-  el('msg').innerText=m;el('sw').innerText=win;el('sc').innerText=lose;
-  el('coins').innerText=coins;el('lvl').innerText=lvl;el('cpuN').innerText='• '+cpu.length+' cards';
-  el('cpuCards').innerHTML=cpu.map(function(){return '<div class="card back">SHAFIC<br>♠</div>'}).join('');
-  el('tableCard').innerHTML=cardHtml(topCard)+'<div>Shape <b style="font-size:22px">'+suit+'</b>'+(penalty?' ⚠️ PICK '+penalty+' or DEFEND!':'')+'</div>';
-  el('handCards').innerHTML='';
-  hand.forEach(function(c,i){var d=document.createElement('span');d.innerHTML=cardHtml(c,myTurn&&canPlay(c)?'play':'');d.onclick=function(){playCard(i)};el('handCards').appendChild(d)});
-}
-function sayMatatu(){if(hand.length==1){said=true;beep(1000);el('talk').innerText='Eh! MATATU 😳';ui('📢 MATATU! Finish him!')}else alert('Not yet! You have '+hand.length+' cards')}
-function drawCards(p,n){for(var i=0;i<n;i++)if(deck.length)p.push(deck.pop())}
-function playCard(i){if(!myTurn)return;var c=hand[i];if(!canPlay(c)){beep(200);alert(penalty?'Defend with A, same number, or Joker!':'That card cannot play');return}beep(700);hand.splice(i,1);applyCard(c,true)}
-
-function endGame(me){
-  myTurn=false;
-  if(me){win++;coins+=hard?200:100;if(win%3==0)lvl++;el('winEmoji').innerText='🏆🎉';el('winTxt').innerText='YOU BEAT SHAFIC!';el('winSub').innerText=myName+' is the new Matatu King! +'+(hard?200:100)+' coins';beep(1200)}
-  else{lose++;coins=Math.max(0,coins-50);el('winEmoji').innerText='😎';el('winTxt').innerText='SHAFIC WINS!';el('winSub').innerText='Shafic: Come back stronger '+myName+'! -50 coins';beep(250)}
-  localStorage.setItem('coins',coins);localStorage.setItem('lvl',lvl);
-  ui('Game over');setTimeout(function(){el('winScreen').style.display='flex'},700);
-}
-function applyCard(c,me){
-  topCard=c;if(c.s!='★')suit=c.s;var who=me?hand:cpu;
-  if(who.length==0){
-    if(me&&!said){drawCards(hand,2);ui('Forgot MATATU! Pick 2 penalty');myTurn=false;setTimeout(cpuTurn,900);return}
-    endGame(me);return;
-  }
-  if(c.v=='A'&&penalty){penalty=0;el('talk').innerText='You cut me! ✂️';ui('✂️ CUT! No picking');nextTurn(me);return}
-  if(c.v=='2')penalty+=2;
-  if(c.v=='3')penalty+=3;
-  if(c.v=='JOKER'){penalty+=5;el('talk').innerText='JOKER! Pick 5 😂'}
-  if(c.v=='J')suit=me?(prompt('Ask shape ♠ ♥ ♦ ♣','♥')||'♥'):bestSuit();
-  if((c.v=='7'||c.v=='8')&&!penalty){ui((me?'You':'Shafic')+' play again!');if(!me)setTimeout(cpuTurn,850);return}
-  nextTurn(me);
-}
-function bestSuit(){var n={'♠':0,'♥':0,'♦':0,'♣':0};cpu.forEach(function(c){if(n[c.s]!==undefined)n[c.s]++});return S.sort(function(a,b){return n[b]-n[a]})[0]}
-function nextTurn(me){myTurn=!me;ui(me?'Shafic thinking... 😎':'Your turn '+myName);if(me)setTimeout(cpuTurn,900)}
-function pickCard(){if(!myTurn)return;var n=penalty||1;drawCards(hand,n);penalty=0;said=false;myTurn=false;beep(350);el('talk').innerText='Pick! 😂';ui('You picked '+n);setTimeout(cpuTurn,850)}
-
-function cpuTurn(){
-  if(myTurn)return;
-  var opts=[];cpu.forEach(function(c,i){if(canPlay(c))opts.push(i)});
-  if(!opts.length){var n=penalty||1;drawCards(cpu,n);penalty=0;myTurn=true;el('talk').innerText='Eh, I pick '+n+' 😒';ui('Shafic picked '+n+'. Your turn!');return}
-  var pickIndex=opts[0];
-  if(hard){
-    opts.sort(function(a,b){
-      var score=function(c){return c.v=='JOKER'?10:c.v=='3'?9:c.v=='2'?8:c.v=='7'||c.v=='8'?7:c.v=='A'?1:5};
-      return score(cpu[b])-score(cpu[a]);
-    });
-    pickIndex=opts[0];
-  }
-  var c=cpu.splice(pickIndex,1)[0];beep(500);
-  if(cpu.length==1)el('talk').innerText='📢 MATATU! I am finishing!';
-  applyCard(c,false);
-}
+function cardHtml(c,cls){if(c.v=='JOKER')return '<div class="card '+(cls||'')+'"><span class="tl">🃏</span><span class="mid">★</span><span class="br">🃏</span></div>';
+return '<div class="card '+((c.s=='♥'||c.s=='♦')?'red':'')+' '+(cls||'')+'"><span class="tl">'+c.v+c.s+'</span><span class="mid">'+c.s+'</span><span class="br">'+c.v+c.s+'</span></div>'}
+function ui(m){el('msg').innerText=m;el('sw').innerText=win;el('sc').innerText=lose;el('coins').innerText=coins;el('lvl').innerText=lvl;el('cpuN').innerText='• '+cpu.length+' cards';
+el('cpuCards').innerHTML=cpu.map(function(){return '<div class="card back">SHAFIC<br>♠</div>'}).join('');
+el('tableCard').innerHTML=cardHtml(topCard);
+el('shapeTxt').innerHTML='Shape '+suit+(penalty?' &nbsp; ⚠️ PICK '+penalty+' or DEFEND!':'')+' &nbsp; 🂠 Deck '+deck.length;
+el('handCards').innerHTML='';hand.forEach(function(c,i){var w=document.createElement('span');w.innerHTML=cardHtml(c,myTurn&&canPlay(c)?'play':'');var node=w.firstChild;node.onclick=function(){playCard(i)};el('handCards').appendChild(node)})}
+function sortHand(){var order={'♠':0,'♥':1,'♦':2,'♣':3,'★':4};hand.sort(function(a,b){return order[a.s]-order[b.s]||V.indexOf(a.v)-V.indexOf(b.v)});beep(650);ui('Cards sorted ↕')}
+function hint(){var cards=el('handCards').children,found=false;
+for(var i=0;i<hand.length;i++)if(canPlay(hand[i])){cards[i].classList.add('hintCard');found=true;break}
+ui(found?'💡 Play the shaking card!':'💡 No card. Tap PICK 🂠')}
+function sayMatatu(){if(hand.length==1){said=true;beep(1100);buzz(120);el('face').innerText='😳';el('talk').innerText='Eh! MATATU 😳';ui('📢 MATATU! Finish him!')}else alert('Not yet! '+hand.length+' cards')}
+function drawCards(pp,n){for(var i=0;i<n;i++){if(!deck.length){deck=[topCard];}pp.push(deck.pop())}}
+function playCard(i){if(!myTurn)return;var c=hand[i];if(!canPlay(c)){beep(200);buzz(80);alert(penalty?'Defend with A, same number, or Joker!':'That card cannot play');return}beep(720);buzz(35);hand.splice(i,1);applyCard(c,true)}
+function endGame(me){myTurn=false;clearInterval(clock);
+if(me){win++;streak++;coins+=hard?200:100;if(win%3==0)lvl++;el('face').innerText='😭';el('winEmoji').innerText='🏆🎉👑';el('winTxt').innerText='YOU BEAT SHAFIC!';el('winSub').innerText=myName+' is the new Matatu King! Time '+el('timer').innerText+' • +'+(hard?200:100)+' coins';buzz([100,60,180])}
+else{lose++;streak=0;coins=Math.max(0,coins-50);el('face').innerText='😎';el('winEmoji').innerText='😎👑';el('winTxt').innerText='SHAFIC WINS!';el('winSub').innerText='Shafic: Come back stronger '+myName+'! -50 coins';buzz(180)}
+localStorage.setItem('coins',coins);localStorage.setItem('lvl',lvl);localStorage.setItem('streak',streak);
+ui('Game over');setTimeout(function(){el('winScreen').style.display='flex'},750)}
+function applyCard(c,me){topCard=c;if(c.s!='★')suit=c.s;var who=me?hand:cpu;
+if(who.length==0){if(me&&!said){drawCards(hand,2);el('face').innerText='😂';ui('Forgot MATATU! Pick 2 penalty');myTurn=false;setTimeout(cpuTurn,900);return}endGame(me);return}
+if(c.v=='A'&&penalty){penalty=0;el('face').innerText='😒';el('talk').innerText='You cut me! ✂️';ui('✂️ CUT! No picking');nextTurn(me);return}
+if(c.v=='2')penalty+=2;if(c.v=='3')penalty+=3;if(c.v=='JOKER'){penalty+=5;el('face').innerText='😂';el('talk').innerText='JOKER! Pick 5 😂'}
+if(c.v=='J'){suit=me?(prompt('Ask shape ♠ ♥ ♦ ♣','♥')||'♥'):bestSuit();el('talk').innerText=(me?myName:'Shafic')+' asks '+suit}
+if((c.v=='7'||c.v=='8')&&!penalty){ui((me?'You':'Shafic')+' play again! 🔁');if(!me)setTimeout(cpuTurn,850);else ui('Play again '+myName+'!');return}
+nextTurn(me)}
+function bestSuit(){var n={'♠':0,'♥':0,'♦':0,'♣':0};cpu.forEach(function(c){if(n[c.s]!==undefined)n[c.s]++});return S.slice().sort(function(a,b){return n[b]-n[a]})[0]}
+function nextTurn(me){myTurn=!me;ui(me?'Shafic AI thinking... 🧠':'Your turn '+myName);if(me)setTimeout(cpuTurn,900)}
+function pickCard(){if(!myTurn)return;var n=penalty||1;drawCards(hand,n);penalty=0;said=false;myTurn=false;beep(350);buzz(60);el('face').innerText='😂';el('talk').innerText='Pick! 😂';ui('You picked '+n);setTimeout(cpuTurn,850)}
+function cpuTurn(){if(myTurn)return;el('face').innerText='🤔';
+var opts=[];cpu.forEach(function(c,i){if(canPlay(c))opts.push(i)});
+if(!opts.length){var n=penalty||1;drawCards(cpu,n);penalty=0;myTurn=true;el('face').innerText='😒';el('talk').innerText='Eh, I pick '+n+' 😒';ui('Shafic picked '+n+'. Your turn!');return}
+if(hard)opts.sort(function(a,b){var sc=function(c){return c.v=='JOKER'?10:c.v=='3'?9:c.v=='2'?8:(c.v=='7'||c.v=='8')?7:c.v=='J'?6:c.v=='A'?1:5};return sc(cpu[b])-sc(cpu[a])});
+var c=cpu.splice(opts[0],1)[0];beep(520);el('face').innerText='😎';
+if(cpu.length==1){el('face').innerText='🔥';el('talk').innerText='📢 MATATU! I am finishing!'}
+applyCard(c,false)}
 </script></body></html>
