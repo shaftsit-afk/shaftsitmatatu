@@ -1,215 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LISHA SUPER AI | SHAFTS IT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lisha AI — SHAFTS IT</title>
 <style>
-*{margin:0;box-sizing:border-box;font-family:Inter,system-ui,Arial}
-:root{--main:#00ff88;--blue:#00c6ff}
-body{height:100dvh;display:flex;flex-direction:column;background:#020208;color:#fff;overflow:hidden}
-#bg{position:fixed;inset:0}
-.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(22px);border:1px solid rgba(0,255,136,.35);box-shadow:0 0 25px rgba(0,255,136,.12)}
+/* ═══ LISHA GOLDEN PRO • Design by Shafic ═══ */
+*{margin:0;box-sizing:border-box;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial}
+:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#0b0b0f;--card:#16161d;--line:#2a2a35;--text:#f7f7f7;--muted:#9a9aa8}
+body{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% -10%,#2a2110,var(--bg) 60%);color:var(--text);overflow:hidden}
+button{cursor:pointer;border:0}
 
-/* SUPER LOADER */
-#loader{position:fixed;inset:0;z-index:99;background:#000;padding:28px;display:flex;flex-direction:column;justify-content:center;transition:.8s}
-#loader.hide{opacity:0;transform:scale(1.12);pointer-events:none}
-#boot{font-family:monospace;color:var(--main);font-size:14px;line-height:1.9;min-height:190px}
-#loader h1{font-size:52px;letter-spacing:12px;text-align:center;margin:18px 0 4px;text-shadow:0 0 30px var(--main)}
-#loader p{text-align:center;letter-spacing:4px;color:#8be9fd}
-.track{height:8px;background:#172018;border-radius:99px;overflow:hidden;margin:28px 0 10px}
-#fill{height:100%;width:0;background:linear-gradient(90deg,var(--main),var(--blue));box-shadow:0 0 25px var(--main)}
-#percent{text-align:center;font-size:34px;font-weight:900}
-
-/* HEADER + DASHBOARD */
-header{position:relative;z-index:2;margin:12px 12px 0;padding:14px;border-radius:26px}
-.top{display:flex;align-items:center;gap:13px}
-.holo{position:relative;width:68px;height:68px}
-.holo img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--main)}
-.holo:after{content:'';position:absolute;inset:-8px;border:2px dashed var(--blue);border-radius:50%;animation:spin 7s linear infinite}
+/* ── PRO GOLDEN LOADER ── */
+#loader{position:fixed;inset:0;z-index:99;background:#08080b;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.7s}
+#loader.hide{opacity:0;pointer-events:none}
+.logoWrap{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.logoWrap:before,.logoWrap:after{content:'';position:absolute;border-radius:50%;border:1px solid transparent}
+.logoWrap:before{inset:0;border-top-color:var(--gold);border-bottom-color:var(--gold);animation:spin 1.4s linear infinite}
+.logoWrap:after{inset:10px;border-left-color:var(--gold2);border-right-color:var(--gold2);animation:spin 2s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.top h2{letter-spacing:3px}.top p{color:var(--main);font-size:12px}
-button{cursor:pointer}
-.icon{margin-left:auto;width:50px;height:50px;border:0;border-radius:50%;background:var(--main);font-size:22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center}
-.stat{background:rgba(0,0,0,.45);border-radius:16px;padding:9px 4px}
-.stat b{color:var(--main);font-size:17px}.stat small{display:block;color:#aaa;font-size:10px;letter-spacing:1px}
-#wave{display:flex;align-items:center;justify-content:center;gap:4px;height:34px;margin-top:8px}
-#wave i{width:5px;height:8px;background:linear-gradient(var(--main),var(--blue));border-radius:99px;transition:.15s}
-#wave.talking i{animation:wave .55s infinite alternate}
-#wave i:nth-child(2n){animation-delay:.12s}#wave i:nth-child(3n){animation-delay:.24s}
-@keyframes wave{to{height:32px}}
+.logoWrap img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+#loader h1{font-size:38px;letter-spacing:10px;margin-top:26px;font-weight:800}
+#loader h1 span{color:var(--gold)}
+#loader p{color:var(--muted);letter-spacing:4px;font-size:11px;margin-top:7px}
+.track{width:min(78vw,320px);height:3px;background:#26262f;border-radius:99px;margin-top:34px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:.3s}
+#loadText{color:var(--muted);font-size:13px;margin-top:14px}
 
-/* SETTINGS */
-#settings{position:fixed;top:0;right:-105%;width:min(88vw,380px);height:100dvh;z-index:60;background:rgba(5,8,12,.97);border-left:2px solid var(--main);padding:22px;overflow:auto;transition:.45s}
-#settings.open{right:0}#settings h2{color:var(--main)}
-.set{margin:18px 0;padding:16px;border-radius:20px}
-.set label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}.set span{color:var(--main)}
-input[type=range]{width:100%;accent-color:var(--main);height:30px}
-select{width:100%;padding:14px;border-radius:14px;background:#151a20;color:#fff}
-.btns{display:flex;gap:9px}.btns button{flex:1;padding:13px;border:0;border-radius:13px;font-weight:900}
-.colors{display:flex;gap:11px}.color{width:42px;height:42px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+/* ── HEADER ── */
+header{display:flex;align-items:center;gap:13px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(11,11,15,.82);backdrop-filter:blur(18px)}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+header h2{font-size:19px;letter-spacing:1px}header h2 span{color:var(--gold)}
+header p{color:var(--muted);font-size:13px;margin-top:2px}
+.online{color:#35d07f}
+.icon{margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--card);color:var(--gold);border:1px solid var(--line);font-size:20px}
 
-/* CHAT */
-#chat{position:relative;z-index:2;flex:1;overflow:auto;padding:16px}
-.row{display:flex;margin:14px 0;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+/* ── SETTINGS ── */
+#settings{position:fixed;top:0;right:-105%;width:min(88vw,370px);height:100dvh;z-index:50;background:#101017;border-left:1px solid var(--gold);padding:24px;overflow:auto;transition:.45s}
+#settings.open{right:0}
+#settings h2{color:var(--gold);margin:14px 0 4px}
+#settings>p{color:var(--muted);font-size:14px}
+.group{margin-top:24px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.group h3{font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:16px}
+label{display:flex;justify-content:space-between;font-weight:650;margin:14px 0 8px}
+label span{color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+select{width:100%;padding:14px;border-radius:14px;background:#0d0d12;color:#fff;border:1px solid var(--line)}
+.btns{display:flex;gap:9px;margin-top:12px}
+.btns button{flex:1;padding:13px;border-radius:13px;background:#22222c;color:#fff;font-weight:750}
+.btns button:first-child{background:var(--gold);color:#000}
+
+/* ── WELCOME / ORGANIZED HOME ── */
+#chat{flex:1;overflow:auto;padding:22px 18px;scroll-behavior:smooth}
+.welcome{max-width:680px;margin:8px auto 24px;text-align:center}
+.welcome h1{font-size:clamp(30px,7vw,46px);line-height:1.12}
+.welcome h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent}
+.welcome p{color:var(--muted);margin-top:12px;line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;cursor:pointer;transition:.2s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card b{display:block;margin:8px 0 5px}.card small{color:var(--muted);line-height:1.45}
+.card .emoji{font-size:24px}
+
+/* ── MESSAGES ── */
+.row{display:flex;gap:10px;max-width:760px;margin:16px auto;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .me{justify-content:flex-end}
-.bubble{max-width:88%;padding:15px 18px;border-radius:24px;line-height:1.55}
-.me .bubble{background:linear-gradient(135deg,var(--main),var(--blue));color:#000;font-weight:700;border-bottom-right-radius:7px}
-.ai .bubble{border-bottom-left-radius:7px}.ai b{color:var(--main)}.ai a{color:#8be9fd}
-.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;margin-right:9px;border:2px solid var(--main)}
-.time{display:block;font-size:11px;opacity:.65;margin-top:7px}
-.dots i{display:inline-block;width:8px;height:8px;background:var(--main);border-radius:50%;margin:2px;animation:b .8s infinite}
-@keyframes b{50%{transform:translateY(-7px)}}
-.chips{position:relative;z-index:2;display:flex;gap:9px;overflow:auto;padding:0 14px 10px}
-.chip{padding:11px 16px;border-radius:99px;white-space:nowrap;cursor:pointer}
-form{position:relative;z-index:2;display:flex;gap:10px;margin:0 12px 14px;padding:10px;border-radius:99px}
-form input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:16px;padding:0 12px}
-form button{width:52px;height:52px;border:0;border-radius:50%;font-size:21px}
-#send{background:var(--main);font-weight:900}#mic{background:#fff}
-footer{position:relative;z-index:2;text-align:center;color:#777;font-size:11px;padding-bottom:8px;letter-spacing:2px}
-footer b{color:var(--main)}
+.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);flex-shrink:0}
+.bubble{max-width:86%;padding:15px 18px;border-radius:22px;line-height:1.65;font-size:16px}
+.me .bubble{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;font-weight:600;border-bottom-right-radius:7px}
+.ai .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:7px}
+.ai b{color:var(--gold2)}.ai a{color:var(--gold2)}
+.actions{margin-top:10px;display:flex;gap:8px}
+.actions button{background:#22222c;color:#ddd;padding:8px 12px;border-radius:99px;font-size:13px}
+.dots i{display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin:2px;animation:b .8s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-6px)}}
+
+/* ── INPUT ── */
+form{margin:0 14px 14px;padding:9px;display:flex;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px}
+form:focus-within{border-color:var(--gold)}
+form input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:16px;padding:0 14px;min-width:0}
+form button{width:50px;height:50px;border-radius:50%;font-size:20px;flex-shrink:0}
+#mic{background:#262632;color:#fff}
+#send{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:900}
+footer{text-align:center;color:#666;font-size:11px;letter-spacing:2px;padding-bottom:10px}
+footer b{color:var(--gold)}
+@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.card{padding:14px}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
 
+<!-- LOADER -->
 <section id="loader">
- <div id="boot"></div>
- <h1>LISHA</h1><p>SUPER AI • SHAFTS IT • USA TECH 🇺🇸</p>
- <div class="track"><div id="fill"></div></div><div id="percent">0%</div>
+  <div class="logoWrap"><img src="lisha.jpg" onerror="this.src='shafic.jpg'"></div>
+  <h1>LISHA <span>AI</span></h1>
+  <p>SHAFTS IT • GOLDEN PRO</p>
+  <div class="track"><div id="fill"></div></div>
+  <div id="loadText">Preparing your assistant...</div>
 </section>
 
-<header class="glass">
- <div class="top">
-  <div class="holo"><img src="lisha.jpg" onerror="this.src='shafic.jpg'"></div>
-  <div><h2>LISHA SUPER</h2><p>● AI ONLINE • BY SHAFIC 👑</p></div>
-  <button class="icon" onclick="$('settings').classList.toggle('open')">⚙️</button>
- </div>
- <div class="stats">
-  <div class="stat"><b id="cpu">42%</b><small>CPU</small></div>
-  <div class="stat"><b id="ram">3.8GB</b><small>RAM</small></div>
-  <div class="stat"><b id="brain">100%</b><small>BRAIN</small></div>
-  <div class="stat"><b id="ping">12ms</b><small>PING</small></div>
- </div>
- <div id="wave"></div>
+<header>
+  <img src="lisha.jpg" onerror="this.src='shafic.jpg'">
+  <div><h2>Lisha <span>AI</span></h2><p><span class="online">●</span> Online • Smart Assistant</p></div>
+  <button class="icon" onclick="toggleSettings()">⚙️</button>
 </header>
 
+<!-- SETTINGS -->
 <aside id="settings">
- <button class="icon" onclick="$('settings').classList.remove('open')">✕</button>
- <h2>⚙️ SUPER SETTINGS</h2>
- <div class="set glass"><label>🔊 Volume <span id="volVal"></span></label>
-  <input type="range" id="volume" min="0" max="100">
-  <div class="btns"><button onclick="changeVol(-20)">➖ Decrease</button><button onclick="changeVol(20)">➕ Increase</button><button onclick="testVoice()">▶ Test</button></div></div>
- <div class="set glass"><label>⚡ Speed <span id="rateVal"></span></label><input type="range" id="rate" min="50" max="180">
-  <label>🎵 Pitch <span id="pitchVal"></span></label><input type="range" id="pitch" min="50" max="200"></div>
- <div class="set glass"><label>🌍 Language</label>
-  <select id="lang"><option value="en-US">America 🇺🇸</option><option value="en-GB">UK 🇬🇧</option><option value="sw-KE">Swahili</option><option value="fr-FR">French</option></select></div>
- <div class="set glass"><label>🎨 Super Theme</label><div class="colors">
-  <div class="color" style="background:#00ff88" onclick="theme('#00ff88')"></div>
-  <div class="color" style="background:gold" onclick="theme('gold')"></div>
-  <div class="color" style="background:#00c6ff" onclick="theme('#00c6ff')"></div>
-  <div class="color" style="background:#ff00c8" onclick="theme('#ff00c8')"></div>
-  <div class="color" style="background:#ff3131" onclick="theme('#ff3131')"></div></div></div>
- <div class="set glass"><div class="btns"><button onclick="chat.innerHTML=''">🗑 Clear</button><button onclick="localStorage.clear();location.reload()">↺ Reset</button></div></div>
+  <button class="icon" onclick="toggleSettings()">✕</button>
+  <h2>Settings</h2><p>Organized control center</p>
+
+  <section class="group"><h3>🔊 VOICE</h3>
+    <label>Volume <span id="volVal"></span></label>
+    <input id="volume" type="range" min="0" max="100">
+    <div class="btns"><button onclick="changeVol(-20)">− Decrease</button><button onclick="changeVol(20)">+ Increase</button><button onclick="testVoice()">Test</button></div>
+    <label>Speed <span id="rateVal"></span></label><input id="rate" type="range" min="50" max="170">
+    <label>Pitch <span id="pitchVal"></span></label><input id="pitch" type="range" min="50" max="180">
+  </section>
+
+  <section class="group"><h3>🌍 LANGUAGE</h3>
+    <select id="lang">
+      <option value="en-US">English — America 🇺🇸</option>
+      <option value="en-GB">English — UK 🇬🇧</option>
+      <option value="sw-KE">Swahili</option>
+      <option value="fr-FR">French</option>
+    </select>
+  </section>
+
+  <section class="group"><h3>✨ APP</h3>
+    <div class="btns"><button onclick="clearChat()">Clear Chat</button><button onclick="localStorage.clear();location.reload()">Reset All</button></div>
+  </section>
 </aside>
 
-<main id="chat"></main>
-<div class="chips">
- <div class="chip glass" onclick="quick(this)">Who is Shafic?</div>
- <div class="chip glass" onclick="quick(this)">What is NASA?</div>
- <div class="chip glass" onclick="quick(this)">Who is Messi?</div>
- <div class="chip glass" onclick="quick(this)">Tell joke</div>
-</div>
-<form class="glass" onsubmit="event.preventDefault();ask()">
- <input id="q" placeholder="Ask Lisha SUPER anything..." autocomplete="off">
- <button type="button" id="mic" onclick="voice()">🎤</button><button id="send">↑</button>
+<main id="chat">
+  <section class="welcome" id="welcome">
+    <h1>Hello, I'm <span>Lisha.</span><br>How can I help?</h1>
+    <p>Smart, clean and organized. Ask me anything — knowledge, maths, coding, ideas and more.</p>
+    <div class="cards">
+      <div class="card" onclick="quick('Who is Shafic?')"><span class="emoji">👑</span><b>About Shafic</b><small>Meet my creator, founder of SHAFTS IT</small></div>
+      <div class="card" onclick="quick('What is Artificial Intelligence?')"><span class="emoji">🧠</span><b>Learn Something</b><small>Explain AI in a simple, smart way</small></div>
+      <div class="card" onclick="quick('Give me a coding idea')"><span class="emoji">💻</span><b>Coding Ideas</b><small>Pro projects Shafic can build next</small></div>
+      <div class="card" onclick="quick('Tell me a joke')"><span class="emoji">✨</span><b>Have Fun</b><small>A quick joke from Lisha</small></div>
+    </div>
+  </section>
+</main>
+
+<form onsubmit="event.preventDefault();ask()">
+  <input id="q" placeholder="Message Lisha..." autocomplete="off">
+  <button type="button" id="mic" onclick="voice()">🎤</button>
+  <button id="send">↑</button>
 </form>
-<footer>ENGINEERED BY <b>SHAFIC</b> • SHAFTS IT © 2026</footer>
+<footer>DESIGNED BY <b>SHAFIC</b> • SHAFTS IT</footer>
 
 <script>
-/* ═══════════════════════════════════════════════
-   LISHA SUPER AI v5.0
-   Chief Architect : SHAFIC 👑
-   Company         : SHAFTS IT
-   Engine          : Neural UI + Live Knowledge API
-   ═══════════════════════════════════════════════ */
-const $=id=>document.getElementById(id),chat=$('chat');
-let S={volume:100,rate:100,pitch:110,lang:'en-US',theme:'#00ff88',...JSON.parse(localStorage.getItem('lishaSuper')||'{}')};
-function save(){localStorage.setItem('lishaSuper',JSON.stringify(S));
- $('volume').value=S.volume;$('rate').value=S.rate;$('pitch').value=S.pitch;$('lang').value=S.lang;
- $('volVal').textContent=S.volume+'%';$('rateVal').textContent=(S.rate/100)+'x';$('pitchVal').textContent=(S.pitch/100);
- document.documentElement.style.setProperty('--main',S.theme)}
+/* ═══════════════════════════════════════════
+   LISHA GOLDEN PRO
+   Architect : Shafic 👑
+   Company   : SHAFTS IT
+   Brain     : Smart Rules + Live Knowledge
+   ═══════════════════════════════════════════ */
+const $=id=>document.getElementById(id), chat=$('chat');
+let S={volume:100,rate:100,pitch:110,lang:'en-US',...JSON.parse(localStorage.getItem('lishaGolden')||'{}')};
+
+/* Settings */
+function save(){
+  localStorage.setItem('lishaGolden',JSON.stringify(S));
+  $('volume').value=S.volume;$('rate').value=S.rate;$('pitch').value=S.pitch;$('lang').value=S.lang;
+  $('volVal').textContent=S.volume+'%';
+  $('rateVal').textContent=(S.rate/100).toFixed(1)+'x';
+  $('pitchVal').textContent=(S.pitch/100).toFixed(1);
+}
+function toggleSettings(){$('settings').classList.toggle('open')}
 function changeVol(n){S.volume=Math.max(0,Math.min(100,S.volume+n));save();testVoice()}
-function theme(c){S.theme=c;save()}
-function testVoice(){speak('Hello Shafic, Lisha Super is online. Volume '+S.volume+' percent.')}
+function testVoice(){speak('Hello Shafic, this is Lisha. Volume '+S.volume+' percent.')}
+function clearChat(){location.reload()}
 ['volume','rate','pitch'].forEach(id=>$(id).oninput=e=>{S[id]=+e.target.value;save()});
-$('lang').onchange=e=>{S.lang=e.target.value;save();testVoice()};save();
+$('lang').onchange=e=>{S.lang=e.target.value;save();testVoice()};
+save();
 
-/* Waveform */
-$('wave').innerHTML='<i></i>'.repeat(28);
+/* Elegant loader */
+const loadSteps=['Preparing your assistant...','Loading smart brain...','Loading golden design...','Voice ready...','Welcome, Shafic 👑'];
+let progress=0;
+const loadTimer=setInterval(()=>{
+  progress+=Math.random()*16+9; if(progress>100)progress=100;
+  $('fill').style.width=progress+'%';
+  $('loadText').textContent=loadSteps[Math.min(4,progress/22|0)];
+  if(progress===100){clearInterval(loadTimer);setTimeout(()=>$('loader').classList.add('hide'),450)}
+},320);
 
-/* Live fake dashboard - looks super pro */
-setInterval(()=>{$('cpu').textContent=(28+Math.random()*48|0)+'%';
- $('ram').textContent=(3+Math.random()*2.4).toFixed(1)+'GB';
- $('ping').textContent=(8+Math.random()*18|0)+'ms'},900);
+/* Clean chat */
+function bubble(html,who,answer=''){
+  const row=document.createElement('div');row.className='row '+who;
+  row.innerHTML=(who==='ai'?`<img class="avatar" src="lisha.jpg" onerror="this.src='shafic.jpg'">`:'')+
+  `<div class="bubble">${html}${who==='ai'&&answer?`<div class="actions">
+    <button onclick="speak(this.dataset.t)" data-t="${answer.replace(/"/g,'&quot;')}">🔊 Listen</button>
+    <button onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='✓ Copied'" data-t="${answer.replace(/"/g,'&quot;')}">Copy</button>
+  </div>`:''}</div>`;
+  chat.appendChild(row);chat.scrollTop=chat.scrollHeight;
+  return row.querySelector('.bubble');
+}
+function quick(text){$('q').value=text;ask()}
 
-/* Neural particles */
-const c=$('bg'),x=c.getContext('2d');let W,H,pts=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
- pts=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}))}
-resize();addEventListener('resize',resize);
-(function draw(){x.clearRect(0,0,W,H);
- pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
- x.fillStyle=S.theme;x.beginPath();x.arc(p.x,p.y,1.7,0,7);x.fill()});
- pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{let d=Math.hypot(a.x-b.x,a.y-b.y);
- if(d<115){x.strokeStyle=`rgba(0,255,200,${(1-d/115)*.55})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}));
- requestAnimationFrame(draw)})();
+function speak(text){
+  speechSynthesis.cancel();
+  const clean=text.replace(/<[^>]*>/g,'').slice(0,320);
+  const u=new SpeechSynthesisUtterance(clean);
+  u.lang=S.lang;u.volume=S.volume/100;u.rate=S.rate/100;u.pitch=S.pitch/100;
+  const v=speechSynthesis.getVoices().find(v=>v.lang===S.lang);
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
 
-/* Terminal boot loader */
-const lines=['> SHAFTS IT OS v5.0','> Neural core........... OK ✓','> World brain API....... OK ✓','> Voice engine USA...... OK ✓','> Hologram UI........... OK ✓','> Welcome back, SHAFIC 👑'];
-let li=0,p=0;
-const bootTimer=setInterval(()=>{if(li<lines.length)$('boot').innerHTML+=lines[li++]+'<br>';
- p+=Math.random()*17+8;if(p>=100)p=100;$('fill').style.width=p+'%';$('percent').textContent=Math.floor(p)+'%';
- if(p==100&&li>=lines.length){clearInterval(bootTimer);setTimeout(()=>{$('loader').classList.add('hide');
-  bubble("⚡ <b>LISHA SUPER ONLINE</b><br>All systems 100%. I answer <b>everything</b>.<br>Engineered by <b>Shafic, SHAFTS IT</b> 👑🔥",'ai');
-  speak('Lisha Super online. Welcome Shafic.')},550)}},340);
+/* Smart organized brain */
+function localBrain(q){
+  const s=q.toLowerCase().trim();
+  if(/^(hi|hello|hey|oli otya)/.test(s))return "Hello 👋 I'm <b>Lisha</b>. How can I help you today?";
+  if(s.includes('shafic')||s.includes('who made')||s.includes('your creator'))
+    return "👑 <b>Shafic</b> is my creator and the founder of <b>SHAFTS IT</b>.<br><br>He built my design, voice, settings and smart brain. He is a pro coder from Kampala, Uganda.";
+  if(s.includes('who are you')||s.includes('your name'))
+    return "I'm <b>Lisha AI</b> ✨<br>A clean, smart assistant designed by Shafic to answer questions, explain ideas and help you build.";
+  if(s.includes('coding idea'))
+    return "💻 <b>Pro ideas for Shafic:</b><br><br>1. SHAFTS IT Super App<br>2. Online Ludo with friends<br>3. Music player with playlists<br>4. School helper AI<br><br>Which one should we build next?";
+  if(s.includes('joke'))return "Why do programmers love dark mode? 😂<br>Because light attracts bugs.";
+  if(s.includes('time'))return "The time is <b>"+new Date().toLocaleTimeString('en-US')+"</b>.";
+  if(s.includes('date')||s.includes('today'))return "Today is <b>"+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+"</b>.";
+  if(s.includes('thank'))return "You're welcome 💛 I'm happy to help.";
+  if(/^[0-9+\-*/. ()%]+$/.test(s)){
+    try{return "The answer is <b>"+Function('return('+s+')')()+"</b>."}catch(e){}
+  }
+  return null;
+}
 
-function bubble(html,who){const r=document.createElement('div');r.className='row '+who;
- r.innerHTML=(who=='ai'?`<img class="avatar" src="lisha.jpg" onerror="this.src='shafic.jpg'">`:'')+
- `<div class="bubble ${who=='ai'?'glass':''}">${html}<span class="time">${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span></div>`;
- chat.appendChild(r);chat.scrollTop=chat.scrollHeight;return r.querySelector('.bubble')}
-function quick(el){$('q').value=el.textContent;ask()}
+async function knowledgeBrain(q){
+  const clean=q.replace(/^(who is|what is|where is|when was|tell me about|explain)\s+/i,'').replace(/\?$/,'');
+  const search=await(await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&format=json&origin=*`)).json();
+  const title=search.query.search[0].title;
+  const data=await(await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)).json();
+  return `<b>${data.title}</b><br><br>${data.extract}<br><br><a target="_blank" href="${data.content_urls.desktop.page}">Read more →</a>`;
+}
 
-function speak(t){speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,'').slice(0,300));
- u.lang=S.lang;u.volume=S.volume/100;u.rate=S.rate/100;u.pitch=S.pitch/100;
- let v=speechSynthesis.getVoices().find(v=>v.lang==S.lang);if(v)u.voice=v;
- u.onstart=()=>$('wave').classList.add('talking');
- u.onend=()=>$('wave').classList.remove('talking');
- speechSynthesis.speak(u)}
+async function ask(){
+  const q=$('q').value.trim();if(!q)return;
+  $('welcome')?.remove();
+  bubble(q,'me');$('q').value='';
+  const typing=bubble('<span class="dots"><i></i><i></i><i></i></span>','ai');
+  try{
+    const answer=localBrain(q)||await knowledgeBrain(q);
+    typing.parentElement.remove();
+    bubble(answer,'ai',answer.replace(/<[^>]*>/g,''));
+    speak(answer);
+  }catch(e){
+    typing.innerHTML=`I found this for you:<br><br><a target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(q)}">Open full answer →</a>`;
+  }
+  chat.scrollTop=chat.scrollHeight;
+}
 
-function local(q){let s=q.toLowerCase();
- if(/^(hi|hello|hey)/.test(s))return "Hey! ⚡ Lisha Super ready. Ask me anything.";
- if(s.includes('shafic')||s.includes('who made'))return "👑 <b>Shafic</b> is my chief architect and founder of <b>SHAFTS IT</b>. A pro coder from Kampala building America-level AI.";
- if(s.includes('joke'))return "Why do coders love dark mode? Light attracts bugs 😂";
- if(s.includes('time'))return "Time: <b>"+new Date().toLocaleTimeString('en-US')+"</b>";
- if(/^[0-9+\-*/. ()%]+$/.test(s))try{return "Answer: <b>"+Function('return('+s+')')()+"</b>"}catch(e){}
- return null}
-async function wiki(q){let clean=q.replace(/^(who is|what is|where is|tell me about|explain)\s+/i,'').replace(/\?/g,'');
- let r=await(await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&format=json&origin=*`)).json();
- let d=await(await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(r.query.search[0].title)}`)).json();
- return `<b>${d.title}</b><br>${d.extract}<br><a target="_blank" href="${d.content_urls.desktop.page}">Read more →</a>`}
-
-async function ask(){let q=$('q').value.trim();if(!q)return;bubble(q,'me');$('q').value='';
- let t=bubble('<span class="dots"><i></i><i></i><i></i></span>','ai');
- try{let a=local(q)||await wiki(q);t.innerHTML=a;speak(a)}
- catch(e){t.innerHTML=`<a target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(q)}">Tap full answer →</a>`}
- chat.scrollTop=chat.scrollHeight}
-
-function voice(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R)return alert('Use Chrome for voice 🎤');
- let r=new R();r.lang=S.lang;r.start();
- r.onresult=e=>{$('q').value=e.results[0][0].transcript;ask()}}
+function voice(){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition)return alert('Please use Chrome for voice 🎤');
+  const r=new Recognition();r.lang=S.lang;r.start();
+  r.onresult=e=>{$('q').value=e.results[0][0].transcript;ask()};
+}
 </script>
 </body>
 </html>
