@@ -2,102 +2,23 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HACKED BY SHAFIC</title>
+<title>SHAFTS IT</title>
 <style>
-*{margin:0;box-sizing:border-box}
-body{background:black;color:#00ff41;font-family:monospace;overflow:hidden}
-canvas{position:fixed;top:0;left:0;opacity:.35}
-#box{position:relative;z-index:2;padding:20px}
-h1{color:red;text-align:center;text-shadow:0 0 20px red;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.3}}
-#term{background:rgba(0,0,0,.85);border:1px solid #00ff41;padding:15px;height:50vh;overflow:hidden;margin-top:15px;font-size:14px;line-height:1.6}
-.bar{border:1px solid #00ff41;height:28px;margin-top:15px}
-#fill{background:#00ff41;height:100%;width:0%;color:black;text-align:center;font-weight:bold;line-height:28px}
-button{width:100%;padding:16px;margin-top:15px;background:red;color:white;border:0;font-size:19px;font-weight:bold;border-radius:10px}
-#boss{display:none;position:fixed;inset:0;background:black;z-index:99;text-align:center;padding:20px;overflow:auto}
-#boss img{width:85%;max-width:350px;border:3px solid #00ff41;border-radius:20px;margin-top:15px;box-shadow:0 0 30px #00ff41}
+body{background:#111;color:white;font-family:Arial;text-align:center;padding:20px}
+img{width:130px;height:130px;border-radius:50%;border:3px solid #00ff41;object-fit:cover}
+h1{color:#00ff41}
+button{width:90%;padding:18px;margin:10px;font-size:18px;font-weight:bold;border:0;border-radius:15px}
+.b1{background:#00ff41}.b2{background:red;color:white}.b3{background:gold}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<img src="shafic.jpg">
+<h1>SHAFTS IT 👑</h1>
+<p>By Shafic - Kampala</p>
 
-<div id="box">
-<h1>☠️ SHAFTS IT SYSTEM ☠️</h1>
-<p style="text-align:center;margin-top:8px">USER: SHAFIC 👑 | KAMPALA, UG</p>
-<div id="term">> System ready...<br>> Waiting for command...</div>
-<div class="bar"><div id="fill">0%</div></div>
-<button onclick="start()">▶ START HACKING</button>
-</div>
+<button class="b1" onclick="alert('Ludo coming soon 🎲')">🎲 PLAY LUDO</button>
+<button class="b2" onclick="alert('Hacking NASA... 🚀😂')">☠️ HACKER MODE</button>
+<button class="b3" onclick="alert('Hello, I am Shafic 🔥')">👋 ABOUT ME</button>
 
-<div id="boss">
-  <h1>☠️ HACKED BY SHAFIC ☠️</h1>
-  <img src="shafic.jpg">
-  <h2 style="color:#00ff41;margin-top:15px;font-size:30px">SHAFTS IT 👑</h2>
-  <p style="margin-top:10px;font-size:18px">Your device is mine now 😂🔥</p>
-  <button onclick="location.reload()">HACK AGAIN</button>
-</div>
-
-<script>
-// Matrix rain
-let cv=document.getElementById('c'),x=cv.getContext('2d');
-cv.width=innerWidth;cv.height=innerHeight;
-let cols=Math.floor(cv.width/16),drops=Array(cols).fill(1);
-setInterval(()=>{
- x.fillStyle='rgba(0,0,0,0.05)';x.fillRect(0,0,cv.width,cv.height);
- x.fillStyle='#00ff41';x.font='16px monospace';
- drops.forEach((y,i)=>{
-  x.fillText('01SHAFIC'[Math.floor(Math.random()*8)],i*16,y*16);
-  drops[i]=y*16>cv.height&&Math.random()>.98?0:y+1;
- });
-},50);
-
-// Sound beep
-function beep(){
- try{
-  let a=new AudioContext(),o=a.createOscillator();
-  o.frequency.value=900;o.connect(a.destination);
-  o.start();o.stop(a.currentTime+0.07);
- }catch(e){}
-}
-
-let lines=[
-"Scanning network...",
-"Found target device... OK",
-"Bypassing firewall...",
-"Firewall bypassed ✅",
-"Cracking password: ********",
-"Password found ✅",
-"Accessing WhatsApp database...",
-"Copying chats... 2,431 messages",
-"Accessing camera... OK 📸",
-"Accessing location: Kampala 📍",
-"Downloading files...",
-"Deleting logs / hiding traces...",
-"ACCESS GRANTED 👑 SHAFIC IS ADMIN",
-"☠️ DEVICE HACKED BY SHAFTS IT ☠️"
-];
-
-function start(){
- let i=0;
- document.getElementById('term').innerHTML="";
- let t=setInterval(()=>{
-  if(i<lines.length){
-   document.getElementById('term').innerHTML+="> "+lines[i]+"<br>";
-   beep();
-   navigator.vibrate && navigator.vibrate(40);
-   i++;
-   let p=Math.floor(i/lines.length*100);
-   let f=document.getElementById('fill');
-   f.style.width=p+"%"; f.innerText=p+"%";
-  }else{
-   clearInterval(t);
-   setTimeout(()=>{
-     document.getElementById('boss').style.display='block';
-     navigator.vibrate && navigator.vibrate([200,100,200]);
-   },600);
-  }
- },650);
-}
-</script>
 </body>
 </html>
