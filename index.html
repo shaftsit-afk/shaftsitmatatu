@@ -173,7 +173,7 @@ else{const t=UI.typing();try{const answer=await Brain.reply(q);t.remove();UI.bub
 catch(e){t.querySelector('.bubble').innerHTML='Eish brain problem 😭<br>'+esc(e.message)+'<br>Check key in Settings ⚙️';}}
 this.busy=false;$('q').focus();},
 boot(){Settings.init();const steps=['Preparing your assistant...','Loading Gemini brain...','Loading golden design...','Voice ready...','Welcome, Shafic 👑'];
-let p=0;const timer=setInterval(()=>{p+=Math.random()*16+9;if(p>100)p=100;
+let p=0;const timer=setInterval(()=>{p+=Math.random()*7+4;if(p>100)p=100;
 $('fill').style.width=p+'%';$('loadText').textContent=steps[Math.min(4,p/22|0)];
 if(p===100){clearInterval(timer);setTimeout(()=>$('loader').classList.add('hide'),450);}},320);}};
 App.boot();
