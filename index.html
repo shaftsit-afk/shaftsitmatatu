@@ -175,6 +175,6 @@ this.busy=false;$('q').focus();},
 boot(){Settings.init();const steps=['Preparing your assistant...','Loading Gemini brain...','Loading golden design...','Voice ready...','Welcome, Shafic 👑'];
 let p=0;const timer=setInterval(()=>{p+=Math.random()*7+4;if(p>100)p=100;
 $('fill').style.width=p+'%';$('loadText').textContent=steps[Math.min(4,p/22|0)];
-if(p===100){clearInterval(timer);setTimeout(()=>$('loader').classList.add('hide'),450);}},320);}};
+if(p===100){clearInterval(timer);setTimeout(()=>$('loader').classList.add('hide'),450);}},550);}};
 App.boot();
 </script></body></html>
