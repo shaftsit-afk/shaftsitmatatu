@@ -60,11 +60,11 @@ form button{width:50px;height:50px;border-radius:50%;font-size:20px;flex-shrink:
 footer{text-align:center;color:#666;font-size:11px;letter-spacing:2px;padding-bottom:10px}footer b{color:var(--gold)}
 </style></head><body>
 
-<section id="loader"><div class="logo"><img src="lisha.jpg" onerror="this.src='shafic.jpg'"></div>
+<section id="loader"><div class="logo"><img src="IMG-20261224-WA0030.webp"></div>
 <h1>LISHA <span>AI</span></h1><p>SHAFTS IT • GOLDEN PRO</p>
 <div class="track"><div id="fill"></div></div><div id="loadText">Preparing...</div></section>
 
-<header><img src="lisha.jpg" onerror="this.src='shafic.jpg'">
+<header><img src="IMG-20261224-WA0030.webp">
 <div><h2>Lisha <span>AI</span></h2><p><span class="online">●</span> Online • Person to person</p></div>
 <button class="icon" onclick="Settings.toggle()">⚙️</button></header>
 
@@ -157,7 +157,7 @@ const text=data.candidates[0].content.parts.map(p=>p.text||'').join('');
 this.history.push({role:'model',parts:[{text}]});return text;}};
 
 const UI={bubble(html,who,plain=''){const row=document.createElement('div');row.className='row '+who;
-const avatar=who==='ai'?`<img class="avatar" src="lisha.jpg" onerror="this.src='shafic.jpg'">`:'';
+const avatar=who==='ai'?`<img class="avatar" src="IMG-20261224-WA0030.webp">`:'';
 const actions=(who==='ai'&&plain)?`<div class="actions"><button onclick="speak(this.dataset.t)" data-t="${esc(plain)}">🔊 Listen</button><button onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='✓ Copied'" data-t="${esc(plain)}">Copy</button></div>`:'';
 row.innerHTML=`${avatar}<div class="bubble">${html}${actions}</div>`;
 chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return row;},
