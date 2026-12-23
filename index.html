@@ -2,23 +2,68 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHAFTS IT</title>
+<title>SHAFTS IT MUSIC</title>
 <style>
-body{background:#111;color:white;font-family:Arial;text-align:center;padding:20px}
-img{width:130px;height:130px;border-radius:50%;border:3px solid #00ff41;object-fit:cover}
-h1{color:#00ff41}
-button{width:90%;padding:18px;margin:10px;font-size:18px;font-weight:bold;border:0;border-radius:15px}
-.b1{background:#00ff41}.b2{background:red;color:white}.b3{background:gold}
+*{box-sizing:border-box}
+body{background:#0a0a0a;color:white;font-family:Arial;text-align:center;padding:20px}
+img{width:220px;height:220px;border-radius:25px;object-fit:cover;border:3px solid #00ff41;box-shadow:0 0 25px #00ff41}
+h1{color:#00ff41;margin:10px}
+#title{font-size:20px;font-weight:bold;margin:15px}
+button{background:#00ff41;border:0;width:65px;height:65px;border-radius:50%;font-size:26px;margin:8px;font-weight:bold}
+.song{background:#1e1e1e;padding:16px;margin:10px;border-radius:15px;text-align:left;font-size:17px}
+.song:active{background:#00ff41;color:black}
+input{width:90%}
 </style>
 </head>
 <body>
+
+<h1>🎵 SHAFTS IT MUSIC</h1>
 <img src="shafic.jpg">
-<h1>SHAFTS IT 👑</h1>
-<p>By Shafic - Kampala</p>
+<div id="title">Pick a song bro 👇</div>
 
-<button class="b1" onclick="alert('Ludo coming soon 🎲')">🎲 PLAY LUDO</button>
-<button class="b2" onclick="alert('Hacking NASA... 🚀😂')">☠️ HACKER MODE</button>
-<button class="b3" onclick="alert('Hello, I am Shafic 🔥')">👋 ABOUT ME</button>
+<audio id="player"></audio>
+<input type="range" id="seek" value="0">
 
+<div>
+<button onclick="prev()">⏮</button>
+<button onclick="playPause()" id="playBtn">▶</button>
+<button onclick="next()">⏭</button>
+</div>
+
+<div class="song" onclick="playSong(0)">🎧 1. Song One</div>
+<div class="song" onclick="playSong(1)">🎧 2. Song Two</div>
+<div class="song" onclick="playSong(2)">🎧 3. Song Three</div>
+
+<script>
+let songs=[
+ {name:"Song One 🔥", file:"song1.mp3"},
+ {name:"Song Two 🔥", file:"song2.mp3"},
+ {name:"Song Three 🔥", file:"song3.mp3"}
+];
+let i=0, p=document.getElementById('player');
+
+function playSong(n){
+ i=n;
+ p.src=songs[i].file;
+ document.getElementById('title').innerText=songs[i].name;
+ p.play();
+ document.getElementById('playBtn').innerText="⏸";
+}
+function playPause(){
+ if(!p.src){ playSong(0); return; }
+ if(p.paused){ p.play(); playBtn.innerText="⏸"; }
+ else{ p.pause(); playBtn.innerText="▶"; }
+}
+function next(){ playSong((i+1)%songs.length); }
+function prev(){ playSong((i-1+songs.length)%songs.length); }
+p.onended=next;
+
+p.ontimeupdate=()=>{
+ if(p.duration) seek.value=(p.currentTime/p.duration)*100;
+};
+seek.oninput=()=>{
+ if(p.duration) p.currentTime=(seek.value/100)*p.duration;
+};
+</script>
 </body>
 </html>
