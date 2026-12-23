@@ -1,69 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHAFTS IT MUSIC</title>
+<title>LISHA AI | SHAFTS IT USA</title>
 <style>
-*{box-sizing:border-box}
-body{background:#0a0a0a;color:white;font-family:Arial;text-align:center;padding:20px}
-img{width:220px;height:220px;border-radius:25px;object-fit:cover;border:3px solid #00ff41;box-shadow:0 0 25px #00ff41}
-h1{color:#00ff41;margin:10px}
-#title{font-size:20px;font-weight:bold;margin:15px}
-button{background:#00ff41;border:0;width:65px;height:65px;border-radius:50%;font-size:26px;margin:8px;font-weight:bold}
-.song{background:#1e1e1e;padding:16px;margin:10px;border-radius:15px;text-align:left;font-size:17px}
-.song:active{background:#00ff41;color:black}
-input{width:90%}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial}
+body{margin:0;height:100vh;display:flex;flex-direction:column;color:white;
+background:radial-gradient(circle at top,#1a2a6c,#0a0a1a 60%,black)}
+header{padding:18px;text-align:center;backdrop-filter:blur(20px);background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.15)}
+.orb{width:92px;height:92px;margin:auto;border-radius:50%;padding:3px;
+background:conic-gradient(#00ff41,#00c6ff,#ff00c8,#00ff41);animation:spin 4s linear infinite}
+.orb img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid black}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:10px 0 2px;letter-spacing:3px;font-size:28px}
+.sub{color:#8be9fd;font-size:13px;letter-spacing:1px}
+.dot{color:#00ff41}
+#chat{flex:1;overflow:auto;padding:18px}
+.msg{padding:14px 17px;margin:12px 0;border-radius:22px;max-width:86%;line-height:1.5;animation:up .3s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.me{background:linear-gradient(135deg,#00c6ff,#0072ff);margin-left:auto;border-bottom-right-radius:6px}
+.lisha{background:rgba(255,255,255,.10);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.18);border-bottom-left-radius:6px}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 15px}
+.chip{background:rgba(255,255,255,.12);padding:10px 15px;border-radius:20px;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+#bar{display:flex;gap:10px;padding:15px;background:rgba(0,0,0,.45);backdrop-filter:blur(20px)}
+input{flex:1;padding:16px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:white;font-size:16px;outline:none}
+input::placeholder{color:#ccc}
+button{width:54px;height:54px;border-radius:50%;border:0;font-size:22px;color:white;background:linear-gradient(135deg,#00ff41,#00c6ff)}
+#mic{background:linear-gradient(135deg,#ff00c8,#ff512f)}
 </style>
 </head>
 <body>
 
-<h1>🎵 SHAFTS IT MUSIC</h1>
-<img src="shafic.jpg">
-<div id="title">Pick a song bro 👇</div>
+<header>
+<div class="orb"><img src="lisha.jpg" onerror="this.src='shafic.jpg'"></div>
+<h1>LISHA AI</h1>
+<div class="sub"><span class="dot">●</span> SHAFTS IT • POWERED IN USA 🇺🇸</div>
+</header>
 
-<audio id="player"></audio>
-<input type="range" id="seek" value="0">
+<div id="chat"></div>
 
-<div>
-<button onclick="prev()">⏮</button>
-<button onclick="playPause()" id="playBtn">▶</button>
-<button onclick="next()">⏭</button>
+<div class="chips">
+<div class="chip" onclick="quick(this)">Who made you?</div>
+<div class="chip" onclick="quick(this)">Tell me a joke</div>
+<div class="chip" onclick="quick(this)">What time is it?</div>
+<div class="chip" onclick="quick(this)">Hack NASA</div>
+<div class="chip" onclick="quick(this)">Play Ludo</div>
 </div>
 
-<div class="song" onclick="playSong(0)">🎧 1. Song One</div>
-<div class="song" onclick="playSong(1)">🎧 2. Song Two</div>
-<div class="song" onclick="playSong(2)">🎧 3. Song Three</div>
+<div id="bar">
+<input id="q" placeholder="Message Lisha AI..." onkeydown="if(event.key=='Enter')ask()">
+<button id="mic" onclick="voice()">🎤</button>
+<button onclick="ask()">↑</button>
+</div>
 
 <script>
-let songs=[
- {name:"Song One 🔥", file:"song1.mp3"},
- {name:"Song Two 🔥", file:"song2.mp3"},
- {name:"Song Three 🔥", file:"song3.mp3"}
-];
-let i=0, p=document.getElementById('player');
+let chat=document.getElementById('chat');
+function add(t,w){chat.innerHTML+=`<div class="msg ${w}">${t}</div>`;chat.scrollTop=chat.scrollHeight;}
+function quick(el){document.getElementById('q').value=el.innerText;ask();}
 
-function playSong(n){
- i=n;
- p.src=songs[i].file;
- document.getElementById('title').innerText=songs[i].name;
- p.play();
- document.getElementById('playBtn').innerText="⏸";
+function speak(t){
+ speechSynthesis.cancel();
+ let s=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,''));
+ s.lang='en-US';s.pitch=1.15;s.rate=0.98; // American girl voice
+ let vs=speechSynthesis.getVoices();
+ let v=vs.find(v=>v.lang=='en-US'&&(v.name.includes('Samantha')||v.name.includes('Zira')||v.name.includes('Google US English')||v.name.toLowerCase().includes('female')));
+ if(v)s.voice=v;
+ speechSynthesis.speak(s);
 }
-function playPause(){
- if(!p.src){ playSong(0); return; }
- if(p.paused){ p.play(); playBtn.innerText="⏸"; }
- else{ p.pause(); playBtn.innerText="▶"; }
-}
-function next(){ playSong((i+1)%songs.length); }
-function prev(){ playSong((i-1+songs.length)%songs.length); }
-p.onended=next;
 
-p.ontimeupdate=()=>{
- if(p.duration) seek.value=(p.currentTime/p.duration)*100;
-};
-seek.oninput=()=>{
- if(p.duration) p.currentTime=(seek.value/100)*p.duration;
-};
+function brain(q){
+ q=q.toLowerCase();
+ if(q.includes('hello')||q.includes('hi'))return "Hey there! I'm Lisha AI, your SHAFTS IT assistant. How can I help you today?";
+ if(q.includes('who made')||q.includes('creator')||q.includes('shafic'))return "I was created by Shafic, CEO of SHAFTS IT in Kampala. He's building American-level technology.";
+ if(q.includes('who are you')||q.includes('your name'))return "I'm Lisha, an advanced AI assistant designed by SHAFTS IT.";
+ if(q.includes('joke'))return "Why do programmers prefer dark mode? Because light attracts bugs.";
+ if(q.includes('time'))return "The current time is "+new Date().toLocaleTimeString('en-US');
+ if(q.includes('date'))return "Today is "+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ if(q.includes('nasa')||q.includes('hack'))return "Initiating NASA simulation... Access granted. Just kidding, this is a fun SHAFTS IT demo.";
+ if(q.includes('ludo'))return "SHAFTS IT Ludo Pro is ready. Shafic is the boss player. Do you want to challenge him?";
+ if(q.includes('music'))return "Opening SHAFTS IT Music. Your playlist is ready to play.";
+ if(q.includes('love'))return "That's sweet. I love helping Shafic build the future.";
+ if(q.includes('how are you'))return "I'm running perfectly, thank you. All systems online. How are you doing?";
+ if(q.includes('bye'))return "Goodbye for now. Lisha AI will be here when you return.";
+ if(/^[0-9+\-*/. ()]+$/.test(q)){try{return "The answer is "+eval(q)}catch(e){}}
+ return "Great question. Here's what I found for you: <br><a style='color:#8be9fd' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>View answer on Google</a><br>Soon, Shafic will connect my full AI brain.";
+}
+
+function ask(){
+ let i=document.getElementById('q'),q=i.value.trim();if(!q)return;
+ add(q,'me');i.value='';
+ add('● ● ●','lisha');
+ setTimeout(()=>{chat.lastChild.remove();let a=brain(q);add(a,'lisha');speak(a);},900);
+}
+function voice(){
+ let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+ r.lang='en-US';r.start();add('🎤 Listening...','lisha');
+ r.onresult=e=>{chat.lastChild.remove();document.getElementById('q').value=e.results[0][0].transcript;ask();};
+}
+add("Welcome to <b>LISHA AI</b> 🇺🇸<br>I'm your SHAFTS IT assistant, created by Shafic.<br>Ask me anything, or tap the microphone and talk to me.","lisha");
 </script>
 </body>
 </html>
