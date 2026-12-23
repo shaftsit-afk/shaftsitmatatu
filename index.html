@@ -336,7 +336,13 @@ const Brain = {
     )).json();
     return `<b>${data.title}</b><br><br>${data.extract}<br><br>`
          + `<a target="_blank" href="${data.content_urls.desktop.page}">Read more →</a>`;
-  }
+  },async knowledgeReply(question){
+  const GEMINI_KEY = localStorage.getItem('shafic_key') || prompt('Paste Shafic AI key'); localStorage.setItem('shafic_key', GEMINI_KEY);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${GEMINI_KEY}`;
+  const response = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:"You are Lisha, friendly AI created by Shafic of SHAFTS IT Kampala. Chat like real person."}]},contents:[{parts:[{text:question}]}]})});
+  const data = await response.json();
+  return data.candidates[0].content.parts[0].text.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+       }
 };
 
 /* ── MODULE 5: UI ───────────────────────────────── */
