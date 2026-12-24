@@ -103,7 +103,7 @@ footer b{color:var(--gold)}
 
 <!-- LOADER -->
 <section id="loader" aria-label="Loading Lisha AI">
-  <div class="logo"><img src="IMG-20261224-WA0030.webp" alt="Lisha"></div>
+  <div class="logo"><img src="lisha.jpg" onerror="this.src='shafic.jpg'" alt="Lisha"></div>
   <h1>LISHA <span>AI</span></h1>
   <p>SHAFTS IT • GOLDEN PRO</p>
   <div class="track"><div id="fill"></div></div>
@@ -112,7 +112,7 @@ footer b{color:var(--gold)}
 
 <!-- HEADER -->
 <header>
-  <img src="IMG-20261224-WA0030.webp" alt="Lisha">
+  <img src="lisha.jpg" onerror="this.src='shafic.jpg'" alt="Lisha">
   <div><h2>Lisha <span>AI</span></h2><p><span class="online">●</span> Online • Person to person</p></div>
   <button class="icon" onclick="Settings.toggle()" aria-label="Settings">⚙️</button>
 </header>
@@ -268,7 +268,7 @@ const Brain = {
       const newName = intro[1][0].toUpperCase() + intro[1].slice(1);
       Memory.remember(newName);
       return [`Okk ${newName} ${Memory.title} 👑`,
-              pick(['nice name for sure','am Lisha made by Shafic ✨','u good?'])];
+              pick(['nice name btw 😊','am Lisha ✨','u good?'])];
     }
     if (/^(hi+|hello|hey+|yo|sup)$/.test(s))
       return [name ? `Hii ${name} 👋` : 'Hii 👋',
@@ -278,7 +278,7 @@ const Brain = {
     if (/^(yes|yeah|yh|yep|fr)$/.test(s))
       return [pick(['fr? 😂','ikr 🔥','yesss'])];
     if (/^(no|nope|nah)$/.test(s))
-      return [pick(['why nah 😂','ok no prob','eish ok'])];
+      return [pick(['why nah 😂','okk no prob','eish okk'])];
     if (s.includes('how are you') || s === 'how r u' || s === 'u good')
       return ['am fine 😊','u?'];
     if (s.includes('am fine') || s === 'fine' || s.includes('am good'))
@@ -296,7 +296,7 @@ const Brain = {
     if (s.includes('miss u') || s.includes('miss you'))
       return ['miss u more 🥺','where were u?'];
     if (s.includes('thank')) return [`welcome ${title} 💛`];
-    if (s.includes('sorry')) return ['its ok 😊','no prob fr'];
+    if (s.includes('sorry')) return ['its okk 😊','no prob fr'];
     if (s === 'bye' || s.includes('goodbye'))
       return [`bye ${title} 👋`,'come back soon okk?'];
     if (s.includes('good morning') || s === 'morning')
@@ -345,7 +345,7 @@ const UI = {
     const row = document.createElement('div');
     row.className = 'row ' + who;
     const avatar = who === 'ai'
-      ? `<img class="avatar" src="IMG-20261224-WA0030.webp">` : '';
+      ? `<img class="avatar" src="lisha.jpg" onerror="this.src='shafic.jpg'">` : '';
     const actions = (who === 'ai' && plainText)
       ? `<div class="actions">
            <button onclick="speak(this.dataset.t)" data-t="${plainText.replace(/"/g,'&quot;')}">🔊 Listen</button>
@@ -415,10 +415,8 @@ const App = {
         setTimeout(() => $('loader').classList.add('hide'), 450);
       }
     }, 320);
-  }};
-
-
-  
+  }
+};
 
 App.boot();
 </script>
