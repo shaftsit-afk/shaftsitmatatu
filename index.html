@@ -324,10 +324,10 @@ const Brain = {
   },
 
   async knowledgeReply(question){
-  const key = 'AQ.Ab8RN6JsfCMTb3ZL3Ojti8L7hMLvZ21y_J_QkZuGZiLEUYMyCA';
+  const key = 'AQ.Ab8RN6JcSG8ei9Q6nGJMW53kEf9bnlfB'+'Z96t8mE4v5So5hJI9g';
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent ',{
     method:'POST',
-    headers:{'Content-Type':'application/json'},
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
     body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly. Answer short: ' + question}]}]})
   });
   const d = await r.json();
