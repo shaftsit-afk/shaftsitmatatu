@@ -331,7 +331,7 @@ const Brain = {
     body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly. Answer short: ' + question}]}]})
   });
   const d = await r.json();
-  return d.candidates[0].content.parts[0].text.replace(/\n/g,'<br>');
+  return JSON.stringify(d).slice(0,300);
   }
 };
 
