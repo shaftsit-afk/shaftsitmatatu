@@ -268,7 +268,7 @@ const Brain = {
       const newName = intro[1][0].toUpperCase() + intro[1].slice(1);
       Memory.remember(newName);
       return [`Okk ${newName} ${Memory.title} 👑`,
-              pick(['nice name btw 😊','am Lisha ✨','u good?'])];
+              pick(['nice name for sure','am Lisha made by Shafic ✨','u good?'])];
     }
     if (/^(hi+|hello|hey+|yo|sup)$/.test(s))
       return [name ? `Hii ${name} 👋` : 'Hii 👋',
@@ -278,7 +278,7 @@ const Brain = {
     if (/^(yes|yeah|yh|yep|fr)$/.test(s))
       return [pick(['fr? 😂','ikr 🔥','yesss'])];
     if (/^(no|nope|nah)$/.test(s))
-      return [pick(['why nah 😂','okk no prob','eish okk'])];
+      return [pick(['why nah 😂','ok no prob','eish ok'])];
     if (s.includes('how are you') || s === 'how r u' || s === 'u good')
       return ['am fine 😊','u?'];
     if (s.includes('am fine') || s === 'fine' || s.includes('am good'))
@@ -296,7 +296,7 @@ const Brain = {
     if (s.includes('miss u') || s.includes('miss you'))
       return ['miss u more 🥺','where were u?'];
     if (s.includes('thank')) return [`welcome ${title} 💛`];
-    if (s.includes('sorry')) return ['its okk 😊','no prob fr'];
+    if (s.includes('sorry')) return ['its ok 😊','no prob fr'];
     if (s === 'bye' || s.includes('goodbye'))
       return [`bye ${title} 👋`,'come back soon okk?'];
     if (s.includes('good morning') || s === 'morning')
