@@ -318,7 +318,7 @@ const Brain = {
     if (/^[0-9+\-*/. ()%]+$/.test(s)){
       try { return [String(Function('return(' + s + ')')())]; } catch(e){}
     }
-    if (s.length < 25)
+    if (s.length < 3)
       return [pick(['fr? tell me more 👀','eish really? 😂','hmm okk','then what happened?'])];
     return null; // Long question → knowledge brain
   },
