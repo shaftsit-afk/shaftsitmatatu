@@ -324,18 +324,14 @@ const Brain = {
   },
 
   async knowledgeReply(question){
-    const topic = question
-      .replace(/^(who is|what is|where is|when was|tell me about|explain)\s+/i,'')
-      .replace(/\?$/,'');
-    const searchUrl = 'https://en.wikipedia.org/w/api.php?action=query&list=search'
-      + `&srsearch=${encodeURIComponent(topic)}&format=json&origin=*`;
-    const search = await (await fetch(searchUrl)).json();
-    const title = search.query.search[0].title;
-    const data = await (await fetch(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
-    )).json();
-    return `<b>${data.title}</b><br><br>${data.extract}<br><br>`
-         + `<a target="_blank" href="${data.content_urls.desktop.page}">Read more →</a>`;
+  const key = 'AQ.Ab8RN6LHXuVl0cpF2gcCRdTG2S83EIqXeHFwKYXtr_tdia7C7Q';
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + key, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly. Answer short: ' + question}]}]})
+  });
+  const d = await r.json();
+  return d.candidates[0].content.parts[0].text.replace(/\n/g,'<br>');
   }
 };
 
