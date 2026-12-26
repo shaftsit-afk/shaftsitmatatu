@@ -413,7 +413,24 @@ const App = {
     }, 320);
   }
 };
+const Memory = {
+  chats: JSON.parse(localStorage.getItem('lishaChats') || '[]'),
+  loading: false,
+  save(){ localStorage.setItem('lishaChats', JSON.stringify(this.chats)); }
+};
 
+const oldBubble = UI.bubble.bind(UI);
+UI.bubble = function(text, who, ...rest){
+  oldBubble(text, who, ...rest);
+  if(!Memory.loading){
+    Memory.chats.push({text, who});
+    Memory.save();
+  }
+};
+
+Memory.loading = true;
+Memory.chats.forEach(c => UI.bubble(c.text, c.who, c.text));
+Memory.loading = false;
 App.boot();
 </script>
 </body>
