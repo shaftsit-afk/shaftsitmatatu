@@ -413,24 +413,21 @@ const App = {
     }, 320);
   }
 };
-const Memory = {
-  chats: JSON.parse(localStorage.getItem('lishaChats') || '[]'),
+const LishaMemory = {
+  chats: [],
   loading: false,
-  save(){ localStorage.setItem('lishaChats', JSON.stringify(this.chats)); }
+  save(){ try{ localStorage.setItem('lishaChats', JSON.stringify(this.chats)); }catch(e){} }
 };
+try{ LishaMemory.chats = JSON.parse(localStorage.getItem('lishaChats') || '[]'); }catch(e){}
 
-const oldBubble = UI.bubble.bind(UI);
+const oldBubble2 = UI.bubble.bind(UI);
 UI.bubble = function(text, who, ...rest){
-  oldBubble(text, who, ...rest);
-  if(!Memory.loading){
-    Memory.chats.push({text, who});
-    Memory.save();
+  oldBubble2(text, who, ...rest);
+  if(!LishaMemory.loading){
+    LishaMemory.chats.push({text, who});
+    LishaMemory.save();
   }
 };
-
-Memory.loading = true;
-Memory.chats.forEach(c => UI.bubble(c.text, c.who, c.text));
-Memory.loading = false;
 App.boot();
 </script>
 </body>
