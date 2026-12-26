@@ -3,9 +3,20 @@
   "short_name": "Lisha",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
   "icons": [
-    { "src": "image_0d9f8a1c-1d3a-45fb-95e9-34bd0d9c3f63.webp", "sizes": "512x512", "type": "image/webp" }
+    {
+      "src": "IMG-20261226-WA4933.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "IMG-20261226-WA4933.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
