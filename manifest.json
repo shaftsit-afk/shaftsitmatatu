@@ -1,0 +1,11 @@
+{
+  "name": "Lisha AI",
+  "short_name": "Lisha",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "image_0d9f8a1c-1d3a-45fb-95e9-34bd0d9c3f63.webp", "sizes": "512x512", "type": "image/webp" }
+  ]
+}
